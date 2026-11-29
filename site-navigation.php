@@ -57,7 +57,7 @@ if (!function_exists('dneko_navigation_items')) {
     'children' => [
       ['label' => 'デザネコについて', 'href' => 'about.php'],
       ['label' => 'もじゃねこについて', 'href' => 'moja-cat.php'],
-      ['label' => '制作者プロフィール', 'href' => 'profile.php'],
+      ['label' => '私たちについて', 'href' => 'profile.php'],
     ],
   ],
   [
