@@ -45,7 +45,7 @@ $marutto_tel_link = htmlspecialchars(str_replace(['-', 'ー', ' '], '', $telNo),
               <span class="marutto_campaign_service tcenter">チラシとホームページ<br>まるっとお任せプラン</span>
               <span class="marutto_campaign_limit_title tcenter"><strong>毎月2組限定</strong></span>
             </h1>
-            <p>一人で全工程を担当するため、月に2組までしかお引き受けできません。</p>
+            <p>私たちが全工程に丁寧に対応するため、月に2組までのお引き受けとしています。</p>
           </div>
         </div>
 
@@ -126,7 +126,7 @@ $marutto_tel_link = htmlspecialchars(str_replace(['-', 'ー', ' '], '', $telNo),
           <div class="marutto_feature_grid">
             <article><span>特徴 1</span><i class="fa-solid fa-user-pen" aria-hidden="true"></i>
               <h3 class="orange">20年・1,000件超の経験で<br>一貫プロデュース</h3>
-              <p>ヒアリング・取材・撮影・文章作成から、デザインと公開後の改善まで。比嘉が最初から最後まで担当するので、写真や原稿の準備で手が止まりません。</p>
+              <p>ヒアリング・取材・撮影・文章作成から、デザインと公開後の改善まで。私たちが最初から最後まで担当するので、写真や原稿の準備で手が止まりません。</p>
             </article>
             <article><span>特徴 2</span><i class="fa-solid fa-chart-line" aria-hidden="true"></i>
               <h3 class="orange">HP制作後も、<br>数字で改善サポート</h3>
@@ -448,7 +448,7 @@ $marutto_tel_link = htmlspecialchars(str_replace(['-', 'ー', ' '], '', $telNo),
         <div class="marutto_inner">
           <div class="marutto_heading">
             <p>Designer</p>
-            <h2>制作するのはこんな人</h2>
+            <h2>代表をご紹介します</h2>
           </div>
           <div class="marutto_profile_grid">
             <div class="marutto_profile_intro">
@@ -489,7 +489,7 @@ $marutto_tel_link = htmlspecialchars(str_replace(['-', 'ー', ' '], '', $telNo),
             <div><img src="<?php echo $img; ?>/about-renewal/moja-laptop.png" alt="パソコンを使う黒猫のもじゃ" width="370" height="320" loading="lazy"><img src="<?php echo $img; ?>/about-renewal/kururu-laptop.png" alt="タブレットを使う白猫のくるる" width="370" height="320" loading="lazy"></div>
             <p>相棒の看板猫<br class="sponly">「もじゃ」と「くるる」が、<br>あなたの商売のネコの手に<br class="sponly">なれたら嬉しいです<i class="fa-solid fa-paw" aria-hidden="true"></i></p>
           </div>
-          <div class="marutto_section_action"><a class="marutto_cta marutto_cta_compact" href="<?php echo htmlspecialchars($marutto_page_path, ENT_QUOTES, 'UTF-8'); ?>#contact_form"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>まずは無料相談する<small>最初から最後まで比嘉本人が対応します</small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></div>
+          <div class="marutto_section_action"><a class="marutto_cta marutto_cta_compact" href="<?php echo htmlspecialchars($marutto_page_path, ENT_QUOTES, 'UTF-8'); ?>#contact_form"><i class="fa-regular fa-envelope" aria-hidden="true"></i><span>まずは無料相談する<small>最初から最後まで私たちが対応します</small></span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></a></div>
         </div>
       </div>
     </section>

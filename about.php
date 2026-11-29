@@ -16,7 +16,7 @@ $page_script = '';
                 <p class="dnk_about_kicker">Design partner in Okinawa</p>
                 <h1 id="about-hero-title">沖縄の<span>「作って終わり」</span>を、<br>なくしたくて。</h1>
                 <p>デザインもホームページも、お渡しした日がゴールじゃないと思っています。</p>
-                <p>デザネコは、沖縄で20年・1,000件以上の制作に関わってきた僕ひとりが、取材から撮影、デザイン、公開したあとのお手伝いまで受け持つ小さな事務所です。</p>
+                <p>デザネコは、沖縄の小さな制作事務所です。取材から撮影、デザイン、公開したあとのお手伝いまで、私たちが一貫して対応しています。</p>
                 <p>お店のことも、おうちのことも、まとめて相談できる<span class="dnk_about_orange">「ネコの手」</span>でいたい。そう思ってやっています。</p>
                 <ul class="dnk_about_stats" aria-label="デザネコの実績">
                     <li><span class="dnk_about_stat_icon">🌺</span><strong>20<small>年</small></strong><em>デザイン・Web制作<br>の実績</em></li>
@@ -87,13 +87,13 @@ $page_script = '';
             <header class="dnk_about_section_header is_inverse">
                 <span>Solution</span>
                 <h2 id="about-solutions-title">デザネコなら解決できること</h2>
-                <p>ひとりで全部やっているからこそ、まとめて引き受けられます。</p>
+                <p>制作から公開後のサポートまで、私たちがまとめて引き受けます。</p>
             </header>
             <div class="dnk_about_solution_grid">
                 <article><h3>A. ホームページ面</h3><img class="dnk_about_solution_icon" src="images/about-renewal/icons/website.png" alt="ホームページ制作のイメージ" loading="lazy"><ul><li>ホームページ制作費0円</li><li>月額9,800円（税別）</li><li>更新しやすい設計にします</li></ul></article>
                 <article><h3>B. 運用・更新面</h3><img class="dnk_about_solution_icon" src="images/about-renewal/icons/updates.png" alt="継続的な更新のイメージ" loading="lazy"><ul><li>更新の回数に制限はありません</li><li>AIを使った記事づくりもお手伝い</li><li>LINEで24時間以内にお返事します</li></ul></article>
                 <article><h3>C. 集客面</h3><img class="dnk_about_solution_icon" src="images/about-renewal/icons/analytics.png" alt="集客改善を表すグラフのイメージ" loading="lazy"><ul><li>検索を意識したつくりに設計します</li><li>公開後の数字を一緒に見ながら改善</li><li>SNS用の画像づくりもまとめて</li></ul></article>
-                <article><h3>D. 印刷物・撮影面</h3><img class="dnk_about_solution_icon" src="images/about-renewal/icons/photo-print.png" alt="写真撮影と印刷物のイメージ" loading="lazy"><ul><li>チラシ、名刺、メニューを一括で</li><li>ホームページとデザインを統一</li><li>撮影も僕がやるので、窓口はひとつ</li></ul></article>
+                <article><h3>D. 印刷物・撮影面</h3><img class="dnk_about_solution_icon" src="images/about-renewal/icons/photo-print.png" alt="写真撮影と印刷物のイメージ" loading="lazy"><ul><li>チラシ、名刺、メニューを一括で</li><li>ホームページとデザインを統一</li><li>撮影も私たちにまとめて相談できます</li></ul></article>
             </div>
             <div class="dnk_about_digital_solution">
                 <img class="dnk_about_digital_icon" src="images/about-renewal/icons/home-support.png" alt="おうちのデジタルサポートのイメージ" loading="lazy">
@@ -110,7 +110,7 @@ $page_script = '';
             <div>
                 <h2 id="about-experience-title">現場を<span>20年</span>やってきたから、できること</h2>
                 <p>デザネコ代表のガーヒー（比嘉一茂）は、</p>
-                <ul><li>沖縄のデザイン・Web業界で20年</li><li>制作担当として1,000件以上の実績</li><li>取材・撮影・デザイン・コーディング・ライティング</li><li>すべての工程をひとりで一貫して担当</li></ul>
+                <ul><li>沖縄のデザイン・Web業界で20年</li><li>制作担当として1,000件以上の実績</li><li>取材・撮影・デザイン・コーディング・ライティング</li><li>企画から公開まで、すべての工程を経験</li></ul>
                 <p>小さなお店の「リアルな困りごと」を知っているからこそ、机上だけの提案ではなく、実際に手が動く提案ができます。</p>
                 <a class="dnk_about_button" href="profile.php">くわしいプロフィールを見る <b>→</b></a>
             </div>

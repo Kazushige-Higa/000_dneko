@@ -1,7 +1,7 @@
 <?php
 $home_renewal = true;
 $page_title = "沖縄のホームページ制作ならデザネコ｜制作費0円・月額9,800円";
-$page_description = "沖縄の小さなお店・個人事業主向けホームページ制作。ホームページ制作費0円、月額9,800円（税別）で、取材・撮影・文章・デザイン・公開後の更新まで同じ担当者が伴走します。別途、初回契約手数料5,000円。";
+$page_description = "沖縄の小さなお店・個人事業主向けホームページ制作。ホームページ制作費0円、月額9,800円（税別）で、取材・撮影・文章・デザイン・公開後の更新まで私たちが伴走します。別途、初回契約手数料5,000円。";
 $page_og_image = "https://d-neko.com/images/home-renewal/ogp-home.jpg";
 $page_style = '';
 $page_head = '<link rel="preload" as="image" href="images/home-renewal/hero-web-mobile.webp" type="image/webp" media="(max-width: 600px)" fetchpriority="high">'
@@ -262,13 +262,13 @@ if (!function_exists('dneko_home_category')) {
     <section class="dr_creator">
       <div class="dr_creator_inner">
         <div class="dr_creator_copy">
-          <p class="dr_kicker">製作者について</p>
-          <h2>制作するのは、<br class="sponly">こんな人</h2>
-          <p>はじめまして、デザネコの比嘉一茂です。沖縄でデザイン・Web制作の現場に20年、約1,000件の制作に携わってきました。</p>
-          <p>大きな会社のような分業ではなく、あなたの想い・写真・文章・デザイン・公開後の改善まで、最初から最後まで同じ人間が責任を持ちます。</p>
+          <p class="dr_kicker">私たちについて</p>
+          <h2>私たちが<br class="sponly">お作りしています</h2>
+          <p>はじめまして、デザネコです。私たちは、沖縄でホームページやチラシなどを手がける小さな制作事務所です。</p>
+          <p>お店のことや、これからやってみたいこと。まずは、ゆっくりお聞かせください。取材・撮影・文章・デザインから公開後の改善まで、私たちが一貫してお手伝いします。</p>
           <p>相棒の看板猫「もじゃ」と「くるる」とともに、あなたの商売のネコの手になれたら嬉しいです。</p>
-          <p>新しく公開したプロフィールページでは、仕事風景やデザネコの強み、これまでの歩み、よくあるご質問まで詳しくご紹介しています。</p>
-          <a href="profile.php">ガーヒーのプロフィールを見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <p>代表の比嘉一茂は、沖縄でデザイン・Web制作の現場に20年、約1,000件の制作に携わってきました。</p>
+          <a href="about.php">私たちについて詳しく見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
         <div class="dr_creator_visual">
           <picture>

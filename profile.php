@@ -43,7 +43,7 @@ $page_script = '';
         <div class="pf_inner">
             <header class="pf_section_heading pf_ref_heading is_orange">
                 <h2 id="pf-work-title">ガーヒーの仕事風景</h2>
-                <p>デザインからサポートまで、ひとりで幅広く対応しています！</p>
+                <p>デザインからサポートまで、私たちが幅広く対応しています。</p>
             </header>
             <ol class="pf_work_grid">
                 <li class="pf_work_card">
@@ -71,7 +71,7 @@ $page_script = '';
                     <img src="<?php echo $img; ?>/profile-renewal/work-scenes/design-production-v1.webp" alt="ガーヒーが黒猫のもじゃとホームページをデザイン・制作する様子" width="1122" height="1402" loading="lazy" decoding="async">
                     <div class="pf_work_body">
                         <h3><span>4</span>デザイン・制作</h3>
-                        <p>デザイン・コーディング・運用まで、ひとりで一貫して対応します。</p>
+                        <p>デザイン・コーディング・運用まで、私たちが一貫して対応します。</p>
                     </div>
                 </li>
             </ol>
@@ -128,7 +128,7 @@ $page_script = '';
                 </li>
                 <li class="pf_strength_card is_orange">
                     <i class="fa-solid fa-user" aria-hidden="true"></i>
-                    <strong class="is_words">ひとりで<br>一貫対応</strong>
+                    <strong class="is_words">私たちで<br>一貫対応</strong>
                     <p>企画・デザイン・制作・運用まで責任を持って対応します。</p>
                 </li>
                 <li class="pf_strength_card is_green">
