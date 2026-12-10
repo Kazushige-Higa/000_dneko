@@ -1,0 +1,1046 @@
+@charset "UTF-8";
+
+.sales_neko_page {
+  --sn-orange: #f38d2b;
+  --sn-orange-deep: #eb7a16;
+  --sn-orange-soft: #fff5e8;
+  --sn-green: #2aac38;
+  --sn-green-dark: #1d8a2d;
+  --sn-green-soft: #eef8ec;
+  --sn-line: #06c755;
+  --sn-cream: #fdf7eb;
+  --sn-cream-card: #fdf6e9;
+  --sn-border: #efe2cc;
+  --sn-ink: #40382f;
+  --sn-muted: #6c6156;
+  overflow: hidden;
+  color: var(--sn-ink);
+  background: #fff;
+  font-family: "Kiwi Maru", "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.sales_neko_page *,
+.sales_neko_page *::before,
+.sales_neko_page *::after {
+  box-sizing: border-box;
+}
+
+.sales_neko_page img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+:where(.sales_neko_page) :where(h1, h2, h3, h4, p, ul, ol, figure) {
+  margin: 0;
+}
+
+:where(.sales_neko_page) :where(ul, ol) {
+  padding: 0;
+}
+
+.sales_neko_page a {
+  text-decoration: none;
+}
+
+.sales_neko_sr_only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+.sales_neko_inner {
+  position: relative;
+  z-index: 2;
+  width: min(1080px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.sales_neko_narrow {
+  width: min(880px, calc(100% - 48px));
+}
+
+.sales_neko_section {
+  position: relative;
+  padding: 80px 0;
+}
+
+.sales_neko_heading {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.sales_neko_en {
+  margin-bottom: 4px;
+  color: var(--sn-green);
+  font-family: "Courgette", "Kiwi Maru", cursive;
+  font-size: clamp(22px, 2.2vw, 30px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.sales_neko_heading h2 {
+  color: var(--sn-ink);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.03em;
+}
+
+/* ドット背景セクション共通 */
+.sales_neko_solution,
+.sales_neko_works,
+.sales_neko_faq {
+  background-color: var(--sn-cream);
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0 4px, transparent 4.5px);
+  background-size: 46px 46px;
+}
+
+/* CTAボタン */
+.sales_neko_cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 13px 30px;
+  border-radius: 999px;
+  color: #fff !important;
+  background: linear-gradient(135deg, #f79d38 0%, var(--sn-orange-deep) 100%);
+  box-shadow: 0 8px 18px rgba(235, 122, 22, 0.28);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.sales_neko_cta:hover,
+.sales_neko_cta:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(235, 122, 22, 0.34);
+  opacity: 0.96;
+}
+
+.sales_neko_cta_line {
+  background: linear-gradient(135deg, #19d466 0%, #05b44d 100%);
+  box-shadow: 0 8px 18px rgba(6, 199, 85, 0.26);
+}
+
+.sales_neko_cta_line:hover,
+.sales_neko_cta_line:focus-visible {
+  box-shadow: 0 12px 22px rgba(6, 199, 85, 0.34);
+}
+
+/* ==========================================================================
+   1. ファーストビュー
+   ========================================================================== */
+.sales_neko_hero {
+  position: relative;
+  min-height: 560px;
+  padding: 64px 0 96px;
+  overflow: hidden;
+  background: #fdf7eb;
+}
+
+.sales_neko_hero::after {
+  position: absolute;
+  right: -6%;
+  bottom: -44px;
+  left: -6%;
+  z-index: 3;
+  height: 82px;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: #fff;
+  content: "";
+  pointer-events: none;
+}
+
+.sales_neko_hero_bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image:
+    linear-gradient(90deg, rgba(253, 247, 235, 0.98) 0%, rgba(253, 247, 235, 0.94) 36%, rgba(253, 247, 235, 0.22) 56%, rgba(253, 247, 235, 0) 76%),
+    url("../images/profile-renewal/profile-hero-gahie-v2.webp");
+  background-position: center, right center;
+  background-repeat: no-repeat;
+  background-size: cover, cover;
+}
+
+.sales_neko_hero_inner {
+  display: flex;
+  align-items: center;
+  min-height: 410px;
+}
+
+.sales_neko_hero_copy {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 54%);
+}
+
+.sales_neko_badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 18px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--sn-green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.sales_neko_service_name {
+  margin-bottom: 10px;
+  color: var(--sn-orange);
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.sales_neko_hero h1 {
+  margin-bottom: 20px;
+  color: var(--sn-ink);
+  font-size: clamp(30px, 3.3vw, 44px);
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: 0.02em;
+}
+
+.sales_neko_hero_lead {
+  margin-bottom: 28px;
+  color: #53493e;
+  font-size: 15px;
+  line-height: 1.95;
+}
+
+.sales_neko_hero_sp_visual {
+  display: none;
+}
+
+/* ==========================================================================
+   2. こんなことでお悩みではありませんか？
+   ========================================================================== */
+.sales_neko_worries {
+  padding-top: 48px;
+  background: #fff;
+}
+
+.sales_neko_worry_grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px 20px;
+  list-style: none;
+}
+
+.sales_neko_worry_grid li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--sn-border);
+  border-radius: 14px;
+  background: var(--sn-cream-card);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+
+.sales_neko_check {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border-radius: 50%;
+  color: var(--sn-green);
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(42, 172, 56, 0.14);
+  font-size: 13px;
+  place-items: center;
+}
+
+.sales_neko_worries_closing {
+  width: fit-content;
+  max-width: 100%;
+  margin: 34px auto 0;
+  padding: 14px 36px;
+  border-radius: 999px;
+  background: var(--sn-orange-soft);
+  border: 1px solid #f7d9b5;
+  color: var(--sn-ink);
+  font-size: clamp(16px, 1.8vw, 19px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.sales_neko_worries_closing strong {
+  color: var(--sn-orange-deep);
+}
+
+/* ==========================================================================
+   3. 僕が解決します
+   ========================================================================== */
+.sales_neko_intro_card {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  align-items: center;
+  gap: 36px;
+  padding: 28px;
+  border: 1px solid var(--sn-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(108, 78, 39, 0.07);
+}
+
+.sales_neko_intro_visual {
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.sales_neko_intro_visual img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.sales_neko_intro_text {
+  display: grid;
+  gap: 14px;
+  font-size: 16px;
+  line-height: 1.95;
+}
+
+.sales_neko_subblock {
+  margin-top: 56px;
+}
+
+.sales_neko_subheading {
+  margin-bottom: 24px;
+  color: var(--sn-ink);
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.sales_neko_cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  list-style: none;
+}
+
+.sales_neko_card {
+  padding: 24px 22px;
+  border: 1px solid var(--sn-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(108, 78, 39, 0.06);
+}
+
+.sales_neko_card_head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sales_neko_card_num {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: 34px;
+  height: 26px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--sn-orange);
+  font-family: "M PLUS Rounded 1c", Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  place-items: center;
+}
+
+.sales_neko_card h4 {
+  color: var(--sn-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sales_neko_card p {
+  color: var(--sn-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* 比較表 */
+.sales_neko_table_wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--sn-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(108, 78, 39, 0.07);
+}
+
+.sales_neko_compare {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.sales_neko_compare th,
+.sales_neko_compare td {
+  padding: 18px 20px;
+  border-bottom: 1px solid #f0e4d2;
+  font-size: 15px;
+  line-height: 1.65;
+  vertical-align: middle;
+}
+
+.sales_neko_compare tbody tr:last-child th,
+.sales_neko_compare tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.sales_neko_compare thead th {
+  padding: 16px 20px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sales_neko_compare thead th:first-child {
+  width: 18%;
+  background: #fff;
+}
+
+.sales_neko_compare thead th.is_general {
+  width: 34%;
+  color: #5f574e;
+  background: #e9e3d8;
+}
+
+.sales_neko_compare thead th.is_neko {
+  width: 48%;
+  color: #fff;
+  background: var(--sn-orange);
+}
+
+.sales_neko_compare tbody th {
+  color: var(--sn-ink);
+  background: #fff;
+  font-weight: 700;
+}
+
+.sales_neko_compare tbody td.is_general {
+  color: var(--sn-muted);
+  background: #faf8f4;
+}
+
+.sales_neko_compare tbody td.is_neko {
+  color: var(--sn-ink);
+  background: #fff8ee;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   4. ご依頼の流れ
+   ========================================================================== */
+.sales_neko_flow {
+  background: #fff;
+}
+
+.sales_neko_flow_list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  list-style: none;
+}
+
+.sales_neko_flow_item {
+  position: relative;
+  padding: 26px 20px 24px;
+  border: 1px solid var(--sn-border);
+  border-radius: 16px;
+  background: var(--sn-cream-card);
+  text-align: center;
+}
+
+.sales_neko_flow_item:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -18px;
+  color: var(--sn-orange);
+  font-family: "Font Awesome 6 Free";
+  font-size: 16px;
+  font-weight: 900;
+  transform: translateY(-50%);
+  content: "\f054";
+}
+
+.sales_neko_step_badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--sn-orange);
+  font-family: "M PLUS Rounded 1c", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.sales_neko_flow_item h3 {
+  margin-bottom: 10px;
+  color: var(--sn-ink);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sales_neko_flow_item p {
+  color: var(--sn-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   5. 実績
+   ========================================================================== */
+.sales_neko_work_feature {
+  display: grid;
+  grid-template-columns: 46% 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 30px;
+  border: 1px solid var(--sn-border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(108, 78, 39, 0.07);
+}
+
+.sales_neko_work_thumb a {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #e6dfd5;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(64, 56, 47, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.sales_neko_work_thumb a:hover {
+  transform: translateY(-2px);
+}
+
+.sales_neko_work_thumb img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.sales_neko_work_tag {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--sn-green);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sales_neko_work_body h3 {
+  margin-bottom: 10px;
+  color: var(--sn-ink);
+  font-size: clamp(20px, 2.2vw, 24px);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.sales_neko_work_role {
+  margin-bottom: 16px;
+  color: var(--sn-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.sales_neko_work_role strong {
+  color: var(--sn-ink);
+}
+
+.sales_neko_work_done {
+  margin-bottom: 16px;
+}
+
+.sales_neko_work_done h4,
+.sales_neko_work_result h4 {
+  margin-bottom: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sales_neko_work_done ul,
+.sales_neko_work_result ul {
+  list-style: disc;
+  padding-left: 1.3em;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.sales_neko_work_result {
+  padding: 14px 18px;
+  border-left: 4px solid var(--sn-orange);
+  border-radius: 12px;
+  background: var(--sn-orange-soft);
+}
+
+.sales_neko_work_result h4 {
+  color: var(--sn-orange-deep);
+}
+
+.sales_neko_work_other {
+  margin-top: 22px;
+  padding: 24px 28px;
+  border: 1px solid var(--sn-border);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgba(108, 78, 39, 0.05);
+}
+
+.sales_neko_work_other h3 {
+  margin-bottom: 8px;
+  color: var(--sn-ink);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.sales_neko_work_other p {
+  margin-bottom: 14px;
+  color: var(--sn-muted);
+  font-size: 15px;
+}
+
+.sales_neko_skill_tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  list-style: none;
+}
+
+.sales_neko_skill_tags li {
+  padding: 5px 16px;
+  border: 1.5px solid var(--sn-green);
+  border-radius: 999px;
+  color: var(--sn-green-dark);
+  background: var(--sn-green-soft);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   6. 喜びの声
+   ========================================================================== */
+.sales_neko_voice {
+  background: #fff;
+}
+
+.sales_neko_voice_card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 36px 40px;
+  border: 1px solid var(--sn-border);
+  border-radius: 22px;
+  background: var(--sn-cream-card);
+  box-shadow: 0 8px 22px rgba(108, 78, 39, 0.06);
+}
+
+.sales_neko_voice_card::before {
+  position: absolute;
+  top: 14px;
+  left: 20px;
+  color: rgba(243, 141, 43, 0.22);
+  font-family: Georgia, serif;
+  font-size: 64px;
+  line-height: 1;
+  content: "“";
+  pointer-events: none;
+}
+
+.sales_neko_voice_profile {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.sales_neko_voice_profile img {
+  width: 144px;
+  height: 144px;
+  margin: 0 auto 12px;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 20%;
+  box-shadow: 0 6px 16px rgba(64, 56, 47, 0.14);
+}
+
+.sales_neko_voice_name {
+  color: var(--sn-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.sales_neko_voice_name strong {
+  color: var(--sn-ink);
+  font-size: 15px;
+}
+
+.sales_neko_voice_body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 12px;
+}
+
+.sales_neko_voice_body h3 {
+  color: var(--sn-orange-deep);
+  font-size: clamp(18px, 2vw, 22px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.sales_neko_voice_body p {
+  color: var(--sn-ink);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* ==========================================================================
+   7. よくある質問
+   ========================================================================== */
+.sales_neko_faq_list {
+  display: grid;
+  gap: 14px;
+}
+
+.sales_neko_faq_item {
+  border: 1px solid var(--sn-border);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(108, 78, 39, 0.05);
+  overflow: hidden;
+}
+
+.sales_neko_faq_item summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 22px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--sn-ink);
+}
+
+.sales_neko_faq_item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sales_neko_faq_q_badge,
+.sales_neko_faq_a_badge {
+  display: inline-grid;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+  font-family: "M PLUS Rounded 1c", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  place-items: center;
+}
+
+.sales_neko_faq_q_badge {
+  background: var(--sn-green);
+}
+
+.sales_neko_faq_a_badge {
+  background: var(--sn-orange);
+}
+
+.sales_neko_faq_q_text {
+  flex: 1;
+}
+
+.sales_neko_faq_toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+}
+
+.sales_neko_faq_toggle::before,
+.sales_neko_faq_toggle::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--sn-orange);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  content: "";
+}
+
+.sales_neko_faq_toggle::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.sales_neko_faq_item[open] .sales_neko_faq_toggle::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.sales_neko_faq_answer {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 0 22px 20px;
+  border-top: 1px dashed #f0e4d2;
+  padding-top: 16px;
+}
+
+.sales_neko_faq_answer p {
+  margin-top: 2px;
+  color: var(--sn-muted);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+/* ==========================================================================
+   8. お問い合わせ・無料相談
+   ========================================================================== */
+.sales_neko_contact {
+  position: relative;
+  background: #fcf4e7;
+  border-top: 1px solid var(--sn-border);
+  overflow: hidden;
+}
+
+.sales_neko_contact_inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(1160px, 100%);
+  min-height: 290px;
+  margin-inline: auto;
+  padding: 48px 24px;
+}
+
+.sales_neko_contact_mascots {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  pointer-events: none;
+}
+
+.sales_neko_contact_box {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 560px;
+}
+
+.sales_neko_contact_lead {
+  margin-bottom: 6px;
+  color: var(--sn-muted);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sales_neko_contact_box h2 {
+  margin-bottom: 24px;
+  color: var(--sn-ink);
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.sales_neko_contact_box h2 span {
+  color: var(--sn-orange);
+}
+
+.sales_neko_contact_actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ==========================================================================
+   レスポンシブ（タブレット・スマホ）
+   ========================================================================== */
+@media (max-width: 960px) {
+  .sales_neko_hero {
+    min-height: auto;
+    padding: 44px 0 72px;
+  }
+
+  .sales_neko_hero_bg {
+    display: none;
+  }
+
+  .sales_neko_hero_inner {
+    display: grid;
+    gap: 28px;
+    min-height: auto;
+  }
+
+  .sales_neko_hero_copy {
+    width: 100%;
+  }
+
+  .sales_neko_hero_sp_visual {
+    display: block;
+    overflow: hidden;
+    border-radius: 18px;
+    box-shadow: 0 10px 24px rgba(108, 78, 39, 0.12);
+  }
+
+  .sales_neko_hero_sp_visual img {
+    width: 100%;
+  }
+
+  .sales_neko_intro_card,
+  .sales_neko_work_feature {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .sales_neko_cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sales_neko_flow_list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .sales_neko_flow_item:not(:last-child)::after {
+    display: none;
+  }
+
+  .sales_neko_voice_card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 28px 24px;
+  }
+
+  .sales_neko_contact_mascots {
+    opacity: 0.22;
+  }
+}
+
+@media (max-width: 640px) {
+  .sales_neko_inner,
+  .sales_neko_narrow {
+    width: calc(100% - 32px);
+  }
+
+  .sales_neko_section {
+    padding: 56px 0;
+  }
+
+  .sales_neko_pc {
+    display: none;
+  }
+
+  .sales_neko_hero {
+    padding: 32px 0 64px;
+  }
+
+  .sales_neko_hero h1 {
+    font-size: 27px;
+  }
+
+  .sales_neko_hero_lead {
+    font-size: 14px;
+  }
+
+  .sales_neko_worry_grid,
+  .sales_neko_cards,
+  .sales_neko_flow_list {
+    grid-template-columns: 1fr;
+  }
+
+  .sales_neko_worries_closing {
+    border-radius: 16px;
+    padding: 14px 20px;
+    font-size: 15px;
+  }
+
+  .sales_neko_intro_card,
+  .sales_neko_work_feature,
+  .sales_neko_work_other {
+    padding: 20px;
+  }
+
+  .sales_neko_compare {
+    table-layout: fixed;
+  }
+
+  .sales_neko_compare thead th:first-child {
+    width: 24%;
+  }
+
+  .sales_neko_compare thead th.is_general {
+    width: 35%;
+  }
+
+  .sales_neko_compare thead th.is_neko {
+    width: 41%;
+  }
+
+  .sales_neko_compare thead th,
+  .sales_neko_compare th,
+  .sales_neko_compare td {
+    padding: 12px 8px;
+    font-size: 12px;
+    line-height: 1.55;
+    word-break: break-word;
+  }
+
+  .sales_neko_faq_item summary {
+    padding: 16px;
+    font-size: 15px;
+  }
+
+  .sales_neko_faq_answer {
+    padding: 14px 16px 18px;
+  }
+
+  .sales_neko_contact_actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sales_neko_cta {
+    width: 100%;
+    font-size: 15px;
+  }
+}
