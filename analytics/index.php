@@ -237,8 +237,9 @@ tr:hover td { background: #f8fafc; }
 .kwt-del:hover { color: #ef4444; }
 
 /* ── Core Web Vitals ── */
+#cwvRetry:disabled { cursor:wait; opacity:.55 }
 .cwv-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
-.cwv-card { border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
+.cwv-card { min-width:0; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
 .cwv-page-label { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
 .cwv-page-path { font-size: 11px; color: #94a3b8; font-family: "SF Mono", Menlo, monospace;
                  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 12px; }
@@ -762,13 +763,14 @@ tr:hover td { background: #f8fafc; }
 <!-- ── Core Web Vitals ── -->
 <div class="panel mb16">
   <div class="panel-head">
-    <h2>サイト表示速度（Core Web Vitals）</h2>
-    <span id="cwvUpdated" style="font-size:11px;color:#94a3b8">計測中…（初回は1〜2分かかります）</span>
+    <h2>サイト表示速度（モバイル）</h2>
+    <button class="top-btn" id="cwvRetry" type="button">再計測</button>
   </div>
+  <p id="cwvUpdated" role="status" style="font-size:13px;color:#475569;margin-bottom:12px">保存済みの計測値を確認しています…</p>
   <div class="cwv-grid" id="cwvGrid">
-    <p class="no-data">PageSpeed Insights で計測中です…</p>
+    <p class="no-data">読み込み中…</p>
   </div>
-  <p class="note">※ Google PageSpeed Insights（Lighthouse）によるラボ計測値です。スコア: 90以上=良好 / 50〜89=要改善 / 49以下=不良。結果は24時間キャッシュされます。</p>
+  <p class="note">Lighthouseでモバイル環境を再現した計測値です。90点以上は良好、50〜89点は要改善、49点以下は不良です。計測環境によって結果は変わります。</p>
 </div>
 
 </section>
@@ -1502,27 +1504,22 @@ function cwvScoreColor(score) {
 function cwvMetricColor(val, good, poor) {
   return val <= good ? '#10b981' : val <= poor ? '#f59e0b' : '#ef4444';
 }
+function cwvTime(seconds) {
+  return new Date(seconds * 1000).toLocaleString('ja-JP', {
+    year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tokyo'
+  });
+}
 function renderCwv(data) {
-  advisor.update({speed:data.results || []});
   const grid = document.getElementById('cwvGrid');
-  const updated = document.getElementById('cwvUpdated');
-  if (!grid) return;
-  const results = data.results || [];
-  if (!results.length) {
-    document.getElementById('speed').innerHTML = '<p class="panel no-data">表示速度のデータを取得できませんでした。</p>';
-    return;
-  }
-  togglePanel('cwvGrid', true);
-  if (data.generated_at) {
-    const dt = new Date(data.generated_at);
-    updated.textContent = 'モバイル計測 / ' + dt.toLocaleString('ja-JP', {month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'}) + ' 時点';
-  }
+  const results = data.results;
+  // 古い参考値は現在の改善提案には使わない。
+  advisor.update({speed:results.filter(r=>r.measured_at * 1000 > Date.now()-7*86400000)});
   grid.innerHTML = results.map(r => {
     if (r.error) {
       return `<div class="cwv-card">
         <div class="cwv-page-label">${escapeHtml(r.label)}</div>
         <div class="cwv-page-path">${escapeHtml(r.url)}</div>
-        <p class="no-data">計測失敗: ${escapeHtml(r.error)}</p>
+        <p class="no-data">${escapeHtml(r.error)}</p>
       </div>`;
     }
     const sc = cwvScoreColor(r.score);
@@ -1534,6 +1531,7 @@ function renderCwv(data) {
     return `<div class="cwv-card">
       <div class="cwv-page-label">${escapeHtml(r.label)}</div>
       <div class="cwv-page-path">${escapeHtml(r.url)}</div>
+      <p style="font-size:12px;margin-bottom:10px;color:#475569">${escapeHtml(r.source)} ／ ${cwvTime(r.measured_at)} 計測</p>
       <div class="cwv-score-row">
         <div class="cwv-score-circle" style="color:${sc};border-color:${sc}">${r.score}</div>
         <div class="cwv-score-label">パフォーマンス<br><strong style="color:${sc}">${scoreText}</strong></div>
@@ -1689,13 +1687,49 @@ fetch('ga4_api.php')
   .then(d => { if (d.error && !d.kpi) { showError(d.error); return; } render(d); })
   .catch(e => showError(e.message));
 
-/* ===== Core Web Vitals 取得（PageSpeed Insights・24時間キャッシュ） ===== */
-fetch('cwv_api.php')
-  .then(readReport)
-  .then(d => renderCwv(d))
-  .catch(() => {
-    renderCwv({});
-  });
+/* 保存値を先に描画し、期限の切れたページだけを1件ずつ更新する。 */
+const retryCwv = document.getElementById('cwvRetry');
+const cwvStatus = document.getElementById('cwvUpdated');
+async function loadCwv(force = false) {
+  if (retryCwv.disabled) return;
+  retryCwv.disabled = true;
+  let data;
+  try {
+    data = await fetch('cwv_api.php?cached=1').then(readReport);
+    renderCwv(data);
+    for (const [i, page] of data.results.entries()) {
+      if (data.quota_until) break;
+      if (!page.pending && !force) continue;
+      cwvStatus.textContent = page.label + 'を再計測中です。完了まで保存済みの結果を表示します。';
+      data = await fetch('cwv_api.php?page=' + i + (force ? '&refresh=1' : '')).then(readReport);
+      renderCwv(data);
+    }
+    if (data.quota_until) {
+      cwvStatus.textContent = 'Googleの計測上限に達したため、保存済みの結果を表示しています。' +
+        cwvTime(data.quota_until) + '以降に再試行できます。';
+    } else if (data.results.some(r=>r.error || r.retry_at*1000>Date.now())) {
+      cwvStatus.textContent = '一部の計測を更新できませんでした。保存済みの結果があるページは前回の値を表示しています。';
+    } else {
+      cwvStatus.textContent = '各ページの最終計測日時は日本時間です。計測から24時間を過ぎると、次のアクセス時に再計測を試みます。';
+    }
+  } catch {
+    cwvStatus.textContent = '計測結果を更新できませんでした。時間をおいて再計測してください。';
+    if (!data) document.getElementById('cwvGrid').replaceChildren();
+  } finally {
+    const wait = (data?.quota_until || 0) * 1000 - Date.now();
+    if (wait > 0) {
+      retryCwv.textContent = '再計測待ち';
+      setTimeout(() => {
+        retryCwv.disabled = false;
+        retryCwv.textContent = '再計測';
+      }, wait);
+    } else {
+      retryCwv.disabled = false;
+    }
+  }
+}
+retryCwv.addEventListener('click',()=>loadCwv(true));
+loadCwv();
 
 /* ===== 個別熱量スコア取得 ===== */
 const TIER_META = {

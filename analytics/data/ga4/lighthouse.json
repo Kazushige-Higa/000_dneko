@@ -1,0 +1,26 @@
+{
+  "mobile https://d-neko.com/": {
+    "measured_at": 1797388021,
+    "score": 83,
+    "lcp": 3767.491,
+    "cls": 0,
+    "tbt": 16.5,
+    "fcp": 2975.831
+  },
+  "mobile https://d-neko.com/entry_list.php": {
+    "measured_at": 1797388032,
+    "score": 78,
+    "lcp": 4527.346,
+    "cls": 0,
+    "tbt": 6.5,
+    "fcp": 3080.235
+  },
+  "mobile https://d-neko.com/flyer-design.php": {
+    "measured_at": 1797388043,
+    "score": 81,
+    "lcp": 3882.254,
+    "cls": 0,
+    "tbt": 19,
+    "fcp": 3200.636
+  }
+}
