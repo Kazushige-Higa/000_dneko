@@ -19,7 +19,7 @@ $page_structured_data = [
         'name' => 'サポートプラン（月額・税別）',
         'price' => '9800',
         'priceCurrency' => 'JPY',
-        'description' => 'ホームページ制作費0円、月額9,800円、初回契約手数料5,000円のサポートプラン（税別）',
+        'description' => 'ホームページ制作費0円、月額9,800円、初回契約手数料5,000円のサポートプラン（税別）。最低契約期間はなく、解約金もかかりません。',
     ],
 ];
 ?>
@@ -56,7 +56,7 @@ $page_structured_data = [
         <div class="web-guide-options">
             <div>
                 <h3>公開後の更新も頼みたい方</h3>
-                <p>制作費0円、月額<strong>9,800円</strong>。6ページの制作に、取材・撮影、文章作成、サーバー・ドメイン代、公開後の修正も含みます。</p>
+                <p>制作費0円、月額<strong>9,800円</strong>。6ページの制作に、取材・撮影、文章作成、サーバー・ドメイン代、公開後の修正も含みます。最低契約期間はなく、解約金もかかりません。</p>
             </div>
             <div>
                 <h3>自分で更新したい方</h3>
@@ -313,6 +313,7 @@ $page_structured_data = [
                                 <div class='space_3 space_sp3'></div>
                                 <div class="p5 bg_yellow radius">
                                     <ul class="list_check">
+                                        <li>最低契約期間なし・解約金なし</li>
                                         <li>サーバー・ドメイン費込み</li>
                                         <li>6ページ制作</li>
                                         <li>お問い合わせフォーム機能</li>
@@ -596,10 +597,10 @@ $page_structured_data = [
 
                     <div class="sbox act blur">
                         <dl class='accordion'>
-                            <dt class='open'>月額プランの契約期間や解約について、事前に相談できますか？</dt>
+                            <dt class='open'>サポートプランに最低契約期間や解約金はありますか？</dt>
                             <dd class='panel'>
                                 <div class='inner'>
-                                    <p>はい。サポートプランの契約期間や解約時の費用については、<a href="contact.php">お問い合わせフォーム</a>からご相談ください。ご希望の利用期間が決まっていれば、あわせてお知らせください。</p>
+                                    <p>月額9,800円（税別）のサポートプランに最低契約期間はありません。解約金もかかりません。</p>
                                 </div>
                             </dd>
                             <dt class='open'>今あるホームページをリニューアルできますか？</dt>
