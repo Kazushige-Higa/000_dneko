@@ -238,7 +238,7 @@ tr:hover td { background: #f8fafc; }
 
 /* ── Core Web Vitals ── */
 #cwvRetry:disabled { cursor:wait; opacity:.55 }
-.cwv-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+.cwv-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .cwv-card { min-width:0; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px; }
 .cwv-page-label { font-size: 13px; font-weight: 700; color: #0f172a; margin-bottom: 2px; }
 .cwv-page-path { font-size: 11px; color: #94a3b8; font-family: "SF Mono", Menlo, monospace;
@@ -517,6 +517,14 @@ tr:hover td { background: #f8fafc; }
 </section>
 
 <section id="behavior" aria-label="閲覧行動" hidden>
+  <div class="panel mb16">
+    <div class="panel-head"><h2>制作実績・料金・相談へのクリック</h2><span>昨日までの30日間とその前の30日間</span></div>
+    <div class="table-scroll"><table>
+      <thead><tr><th>リンク</th><th>直近30日</th><th>前の30日</th><th>増減</th></tr></thead>
+      <tbody id="linkClicks"></tbody>
+    </table></div>
+    <p class="note">クリック回数です。計測開始前の期間は含まれません。相談の送信件数とは異なります。</p>
+  </div>
 <!-- ── 流入元×コンバージョン + イベント別集計 ── -->
 <div class="grid-2-equal">
   <div class="panel">
@@ -954,6 +962,18 @@ function render(d) {
 
   /* イベント */
   drawEvents(d.events || []);
+  const linkLabels = {
+    column_work_click: 'コラム → 制作実績', service_case_click: 'サービス → 制作実績',
+    work_service_click: '制作実績 → 料金・相談', web_price_click: 'ホームページ制作 → 料金',
+    print_price_click: 'よくある質問 → 印刷料金', free_diagnosis_click: '無料診断の相談',
+  };
+  document.getElementById('linkClicks').innerHTML = d.link_clicks == null
+    ? '<tr><td colspan="4">集計を取得できませんでした。最新データを取得してください。</td></tr>'
+    : Object.entries(linkLabels).map(([key,label]) => {
+      const {current=0, previous=0} = d.link_clicks[key] || {};
+      const diff = current - previous;
+      return `<tr><td>${label}</td><td>${fmtInt(current)}</td><td>${fmtInt(previous)}</td><td>${diff>0?'+':''}${fmtInt(diff)}</td></tr>`;
+    }).join('');
 
   /* Search Console キーワード */
   drawScKeywords(d.sc_keywords || [], d.sc_error || '');

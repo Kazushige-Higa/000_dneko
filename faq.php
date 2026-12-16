@@ -66,7 +66,7 @@ faq.php -->
                             <dt class='open'>制作費用の目安を教えてください</dt>
                             <dd class='panel'>
                                 <div class='inner'>
-                                    <p>内容によりますが、<strong>チラシ1枚：25,000円〜／ショップカード：15,000円〜／名刺：10,000円〜</strong> が目安です。<br>
+                                    <p>チラシや名刺、ショップカードは、サイズや片面・両面によって料金が変わります。<a href="flyer-design.php#fd_price_title" data-ga-event="print_price_click" data-ga-location="faq"><strong><u>種類別のデザイン料金表を見る</u></strong></a><br>
                                         「予算内でどこまでできる？」というご相談も大歓迎。まずはご希望をお聞きしてから、正確なお見積もりをお出しします。</p>
                                 </div>
                             </dd>

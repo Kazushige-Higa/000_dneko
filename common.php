@@ -148,7 +148,22 @@ function microcms_get_list($endpoint, $extra = '')
     if ($extra !== '') {
         $query .= '&' . ltrim($extra, '&?');
     }
-    return microcms_get($endpoint . '?' . $query);
+    // 公開一覧のみを短時間共有。記事本体と下書きプレビューはキャッシュしない。
+    $path = $endpoint . '?' . $query;
+    if (!in_array($endpoint, ['/blog', '/works', '/column'], true) || stripos($query, 'draftKey') !== false) {
+        return microcms_get($path);
+    }
+    $cache = __DIR__ . '/data/cms-list-' . hash('sha256', $path) . '.json';
+    if (is_file($cache) && filemtime($cache) > time() - 120) {
+        $saved = json_decode((string) @file_get_contents($cache));
+        if (isset($saved->contents) && is_array($saved->contents)) return $saved;
+    }
+    $result = microcms_get($path);
+    if (isset($result->contents) && is_array($result->contents)) {
+        $json = json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        if ($json !== false) @file_put_contents($cache, $json, LOCK_EX);
+    }
+    return $result;
 }
 
 /**

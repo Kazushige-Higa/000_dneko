@@ -71,7 +71,8 @@ if (!is_dir($GA4_CACHE_DIR)) {
 
 /* ---------- キャッシュ応答 ---------- */
 $force = isset($_GET['refresh']) && $_GET['refresh'] == '1';
-if (!$force && file_exists($cache_file) && (time() - filemtime($cache_file) < $CACHE_TTL)) {
+if (!$force && file_exists($cache_file) && filemtime($cache_file) >= max(filemtime(__FILE__), is_file($_target_file) ? filemtime($_target_file) : 0)
+    && time() - filemtime($cache_file) < $CACHE_TTL) {
     echo file_get_contents($cache_file);
     exit;
 }
@@ -530,6 +531,18 @@ function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_pr
             'orderBys'   => [['metric' => ['metricName' => 'screenPageViews'], 'desc' => true]],
             'limit'      => 1000,
         ],
+        // 既存のTOP15に入らない少数のクリックも、専用レポートで取得する。
+        [
+            'dateRanges' => $comp,
+            'dimensions' => [['name' => 'eventName']],
+            'metrics' => [['name' => 'eventCount']],
+            'dimensionFilter' => ['filter' => [
+                'fieldName' => 'eventName', 'inListFilter' => ['values' => [
+                    'column_work_click', 'service_case_click', 'work_service_click',
+                    'web_price_click', 'print_price_click', 'free_diagnosis_click',
+                ]],
+            ]],
+        ],
     ]];
 
     $res1 = ga4_http_post($base . ':batchRunReports', json_encode($batch1), $auth);
@@ -973,9 +986,20 @@ function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_pr
     }
 
     /* ---- URL→タイトル対応表を構築（バッチ6・失敗しても無視）---- */
+    $link_clicks = null;
     $title_map = [];
     $r6 = json_decode($res6, true);
     if (is_array($r6) && !isset($r6['error'])) {
+        if (isset($r6['reports'][1])) {
+            $link_clicks = [];
+            foreach (($r6['reports'][1]['rows'] ?? []) as $row) {
+                $event = $row['dimensionValues'][0]['value'];
+                $period = $row['dimensionValues'][1]['value'] ?? '';
+                if (in_array($period, ['current', 'previous'], true)) {
+                    $link_clicks[$event][$period] = (int)$row['metricValues'][0]['value'];
+                }
+            }
+        }
         foreach (($r6['reports'][0]['rows'] ?? []) as $row) {
             $pp    = $row['dimensionValues'][0]['value'] ?? '';
             $title = trim($row['dimensionValues'][1]['value'] ?? '');
@@ -989,6 +1013,7 @@ function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_pr
 
     return [
         '_title_map'       => $title_map,
+        'link_clicks'      => $link_clicks,
         'kpi'              => $kpi,
         'trend'            => $trend,
         'weekly'           => $weekly,

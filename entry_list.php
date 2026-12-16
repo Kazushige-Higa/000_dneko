@@ -79,7 +79,7 @@ $sidebar_posts = array_slice($sidebar_posts, $paged_offset, $per_page);
 if ($list_type === 'works') {
   $page_title = "制作実績";
   $page_title_eng = "Portfolio";
-  $page_seo_title = "デザイン・ホームページ制作実績";
+  $page_seo_title = "沖縄のチラシデザイン・ホームページ制作実績";
   $page_description = "デザネコが手がけたチラシ、ホームページ、名刺、パッケージなどの制作実績をご紹介します。沖縄の店舗・個人事業主を中心に幅広い業種へ対応しています。";
 } elseif ($list_type === 'column') {
   $page_title = "コラム";
@@ -121,6 +121,7 @@ if ($archive_month !== '') {
 if ($current_page > 1) {
   $page_canonical_params['page'] = $current_page;
 }
+$prioritize_list_image = true;
 $page_style = "";
 $page_script = '';
 ?>

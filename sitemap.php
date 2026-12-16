@@ -73,7 +73,8 @@ $urls = [];
 $staticPages = [
     '/' => 'index.php',
     '/flyer-design.php' => 'flyer-design.php',
-    // ホームページ制作ページは一時非公開
+    '/service_blog.php' => 'service_blog.php',
+    '/service_sales.php' => 'service_sales.php',
     '/ai-consulting.php' => 'ai-consulting.php',
     '/service_digital.php' => 'service_digital.php',
     '/about.php' => 'about.php',

@@ -83,7 +83,9 @@ if (!isset($dr_navigation_items)) {
 
 <script src="js/site-common.js?v=<?= filemtime(__DIR__ . '/js/site-common.js') ?>" defer></script>
 <script src="js/javascript.js?v=<?= filemtime(__DIR__ . '/js/javascript.js') ?>" defer></script>
+<?php if (!empty($use_bg_parallax)): ?>
 <script src="js/bg_parallax.js?v=<?= filemtime(__DIR__ . '/js/bg_parallax.js') ?>" defer></script>
+<?php endif; ?>
 
 <?php echo $page_script ?? ''; ?>
 </body>

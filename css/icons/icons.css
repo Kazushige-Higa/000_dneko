@@ -1,0 +1,115 @@
+/* Dneko icon subset. Font Awesome Free 6.1.2, Copyright 2022 Fonticons, Inc. See LICENSE.txt. */
+.fa-address-card::before{content:"\f2bb"}
+.fa-angle-right::before{content:"\f105"}
+.fa-arrow-down::before{content:"\f063"}
+.fa-arrow-right::before{content:"\f061"}
+.fa-arrow-up-right-from-square::before{content:"\f08e"}
+.fa-award::before{content:"\f559"}
+.fa-bag-shopping::before{content:"\f290"}
+.fa-book-open::before{content:"\f518"}
+.fa-box-archive::before{content:"\f187"}
+.fa-box-open::before{content:"\f49e"}
+.fa-brain::before{content:"\f5dc"}
+.fa-calendar::before{content:"\f133"}
+.fa-calendar-check::before{content:"\f274"}
+.fa-calendar-days::before{content:"\f073"}
+.fa-camera::before{content:"\f030"}
+.fa-cat::before{content:"\f6be"}
+.fa-chart-line::before{content:"\f201"}
+.fa-chart-simple::before{content:"\e473"}
+.fa-check::before{content:"\f00c"}
+.fa-chevron-down::before{content:"\f078"}
+.fa-chevron-left::before{content:"\f053"}
+.fa-chevron-right::before{content:"\f054"}
+.fa-chevron-up::before{content:"\f077"}
+.fa-circle::before{content:"\f111"}
+.fa-circle-arrow-right::before{content:"\f0a9"}
+.fa-circle-check::before{content:"\f058"}
+.fa-circle-dot::before{content:"\f192"}
+.fa-circle-play::before{content:"\f144"}
+.fa-play-circle::before{content:"\f144"}
+.fa-circle-question::before{content:"\f059"}
+.fa-clipboard::before{content:"\f328"}
+.fa-clock::before{content:"\f017"}
+.fa-comment-dots::before{content:"\f4ad"}
+.fa-comments::before{content:"\f086"}
+.fa-copy::before{content:"\f0c5"}
+.fa-crown::before{content:"\f521"}
+.fa-envelope::before{content:"\f0e0"}
+.fa-eye::before{content:"\f06e"}
+.fa-file-contract::before{content:"\f56c"}
+.fa-file-image::before{content:"\f1c5"}
+.fa-file-lines::before{content:"\f15c"}
+.fa-file-alt::before{content:"\f15c"}
+.fa-gift::before{content:"\f06b"}
+.fa-globe::before{content:"\f0ac"}
+.fa-hands-helping::before{content:"\f4c4"}
+.fa-heart::before{content:"\f004"}
+.fa-house::before{content:"\f015"}
+.fa-home::before{content:"\f015"}
+.fa-house-laptop::before{content:"\e066"}
+.fa-images::before{content:"\f302"}
+.fa-laptop::before{content:"\f109"}
+.fa-laptop-code::before{content:"\f5fc"}
+.fa-laptop-medical::before{content:"\f812"}
+.fa-leaf::before{content:"\f06c"}
+.fa-arrows-alt-h::before{content:"\f337"}
+.fa-lightbulb::before{content:"\f0eb"}
+.fa-location-dot::before{content:"\f3c5"}
+.fa-magnifying-glass::before{content:"\f002"}
+.fa-magnifying-glass-chart::before{content:"\e522"}
+.fa-minus::before{content:"\f068"}
+.fa-mobile-screen::before{content:"\f3cf"}
+.fa-mobile-screen-button::before{content:"\f3cd"}
+.fa-newspaper::before{content:"\f1ea"}
+.fa-palette::before{content:"\f53f"}
+.fa-paw::before{content:"\f1b0"}
+.fa-pen-nib::before{content:"\f5ad"}
+.fa-pen-ruler::before{content:"\f5ae"}
+.fa-people-group::before{content:"\e533"}
+.fa-people-roof::before{content:"\e537"}
+.fa-phone::before{content:"\f095"}
+.fa-play::before{content:"\f04b"}
+.fa-plus::before{content:"\2b"}
+.fa-print::before{content:"\f02f"}
+.fa-question::before{content:"\3f"}
+.fa-robot::before{content:"\f544"}
+.fa-rotate::before{content:"\f2f1"}
+.fa-rotate-left::before{content:"\f2ea"}
+.fa-undo-alt::before{content:"\f2ea"}
+.fa-shield-halved::before{content:"\f3ed"}
+.fa-shirt::before{content:"\f553"}
+.fa-store::before{content:"\f54e"}
+.fa-sun::before{content:"\f185"}
+.fa-thumbs-up::before{content:"\f164"}
+.fa-triangle-exclamation::before{content:"\f071"}
+.fa-up-right-from-square::before{content:"\f35d"}
+.fa-user::before{content:"\f007"}
+.fa-user-check::before{content:"\f4fc"}
+.fa-user-friends::before{content:"\f500"}
+.fa-user-pen::before{content:"\f4ff"}
+.fa-wand-magic-sparkles::before{content:"\e2ca"}
+.fa-wifi::before{content:"\f1eb"}
+.fa-xmark::before{content:"\f00d"}
+.fa-times::before{content:"\f00d"}
+.fa-yen-sign::before{content:"\f157"}
+.fa-facebook::before{content:"\f09a"}
+.fa-instagram::before{content:"\f16d"}
+.fa-line::before{content:"\f3c0"}
+.fa-tiktok::before{content:"\e07b"}
+.fa-twitter::before{content:"\f099"}
+.fa-youtube::before{content:"\f167"}
+@font-face{font-family:"Dneko Brands";font-style:normal;font-weight:400;font-display:block;src:url(brands.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 5 Brands";font-style:normal;font-weight:400;font-display:block;src:url(brands.woff2) format("woff2")}
+@font-face{font-family:"Dneko Icons";font-style:normal;font-weight:400;font-display:block;src:url(regular.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:400;font-display:block;src:url(regular.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:400;font-display:block;src:url(regular.woff2) format("woff2")}
+@font-face{font-family:"FontAwesome";font-style:normal;font-weight:400;font-display:block;src:url(regular.woff2) format("woff2")}
+@font-face{font-family:"Dneko Icons";font-style:normal;font-weight:900;font-display:block;src:url(solid.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 5 Free";font-style:normal;font-weight:900;font-display:block;src:url(solid.woff2) format("woff2")}
+@font-face{font-family:"Font Awesome 6 Free";font-style:normal;font-weight:900;font-display:block;src:url(solid.woff2) format("woff2")}
+@font-face{font-family:"FontAwesome";font-style:normal;font-weight:900;font-display:block;src:url(solid.woff2) format("woff2")}
+.fa,.fas,.fa-solid,.far,.fa-regular,.fab,.fa-brands{display:inline-block;line-height:1;font-style:normal;font-variant:normal;text-rendering:auto;-webkit-font-smoothing:antialiased}
+.fa,.fas,.fa-solid{font-family:"Dneko Icons";font-weight:900}
+.far,.fa-regular{font-family:"Dneko Icons";font-weight:400}
+.fab,.fa-brands{font-family:"Dneko Brands";font-weight:400}

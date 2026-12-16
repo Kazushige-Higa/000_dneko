@@ -41,7 +41,7 @@ if ($entry_type === 'works') {
 // 記事取得（draftKey がある場合は下書きプレビュー、ない場合は公開版のみ）
 // microcms_get_entry() 経由で取得することで、draftKey なしのアクセスでは
 // 下書き記事（publishedAt が Null）を返さないガードが適用される
-$post = !empty($eid) ? microcms_get_entry($eid, $entry_type, $draft_key) : null;
+$post = $microcms_blog_entry;
 ?>
 
 <?php if ($post && $draft_key !== ''): ?>
@@ -128,7 +128,7 @@ $post = !empty($eid) ? microcms_get_entry($eid, $entry_type, $draft_key) : null;
         if ($current_navigation_date !== '') {
           $prev_result = microcms_get(
             $entry_endpoint
-              . '?limit=1'
+              . '?limit=1&fields=id,title,thumbnail,publishedAt,createdAt'
               . '&orders=-' . $navigation_date_field
               . '&filters=' . $navigation_date_field . '[less_than]' . rawurlencode($current_navigation_date)
           );
@@ -138,7 +138,7 @@ $post = !empty($eid) ? microcms_get_entry($eid, $entry_type, $draft_key) : null;
 
           $next_result = microcms_get(
             $entry_endpoint
-              . '?limit=1'
+              . '?limit=1&fields=id,title,thumbnail,publishedAt,createdAt'
               . '&orders=' . $navigation_date_field
               . '&filters=' . $navigation_date_field . '[greater_than]' . rawurlencode($current_navigation_date)
           );
@@ -155,7 +155,8 @@ $post = !empty($eid) ? microcms_get_entry($eid, $entry_type, $draft_key) : null;
             </div>
             <div>
               <ul class="breadcrumb">
-                <li><a href="./"><i class="fa-solid fa-house"></i></a></li>
+                <li><a href="./" aria-label="ホーム"><i class="fa-solid fa-house"></i></a></li>
+                <li><a href="<?= $list_back_link ?>"><?= $page_title ?></a></li>
                 <li><a href="entry.php?type=<?php echo urlencode($entry_type); ?>&eid=<?php echo urlencode($post->id); ?>"><?php echo htmlspecialchars($post->title, ENT_QUOTES, 'UTF-8'); ?></a></li>
               </ul>
             </div>
@@ -191,7 +192,9 @@ $post = !empty($eid) ? microcms_get_entry($eid, $entry_type, $draft_key) : null;
 
             <div class="thumbnail">
               <?php if (isset($post->thumbnail->url)): ?>
-                <img src="<?php echo htmlspecialchars($post->thumbnail->url, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($post->title, ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
+                <img src="<?= htmlspecialchars($post->thumbnail->url, ENT_QUOTES, 'UTF-8') ?>?w=960&amp;auto=format"
+                     srcset="<?= htmlspecialchars($post->thumbnail->url, ENT_QUOTES, 'UTF-8') ?>?w=640&amp;auto=format 640w, <?= htmlspecialchars($post->thumbnail->url, ENT_QUOTES, 'UTF-8') ?>?w=1200&amp;auto=format 1200w"
+                     sizes="(max-width: 700px) 94vw, 800px" alt="<?= htmlspecialchars($post->title, ENT_QUOTES, 'UTF-8') ?>" fetchpriority="high">
               <?php else: ?>
                 <img src="<?php echo $img; ?>/no-img.webp" alt="イメージ画像" loading="lazy">
               <?php endif; ?>
@@ -269,9 +272,32 @@ $post = !empty($eid) ? microcms_get_entry($eid, $entry_type, $draft_key) : null;
           <?php endif; ?>
 
           <div id="countPost">
-            <?php echo $post->content; ?>
+            <?php
+            // 本文はサムネイルと目次の後。編集者が指定した読み込み方法は維持する。
+            echo preg_replace('/<img\b(?![^>]*\bloading\s*=)/i', '<img loading="lazy" decoding="async"', (string)($post->content ?? ''));
+            ?>
           </div>
 
+          <?php
+          // 公開済みの事例と、制作物の種類に対応する相談先を案内する。
+          $work_kind = microcms_extract_category_name($post->category ?? null, '');
+          $work_subject = $work_kind . ' ' . $post->title;
+          if ($entry_type === 'column' && $eid === 'hy16uw1ltk1'): ?>
+            <aside class="article-next">
+              <p>沖縄初出店に合わせて、デザネコがオープン告知のチラシとメニューを制作しました。</p>
+              <a href="entry.php?type=works&amp;eid=ta6c_ctzju9q" data-ga-event="column_work_click" data-ga-location="auntie_annes">アンティアンズ様のチラシとメニューの制作実績を見る</a>
+            </aside>
+          <?php elseif ($entry_type === 'works'): ?>
+            <aside class="article-next">
+              <?php if (preg_match('/ホームページ|ウェブ|webサイト/i', $work_subject)): ?>
+                <a href="service_blog.php#web-price" data-ga-event="work_service_click" data-ga-location="website">ホームページ制作の料金と更新サポートを見る</a>
+              <?php elseif (preg_match('/チラシ|フライヤー|名刺|印刷|メニュー|パンフレット|ショップカード/', $work_subject)): ?>
+                <a href="flyer-design.php#fd_price_title" data-ga-event="work_service_click" data-ga-location="print">チラシ・名刺・パンフレットのデザイン料金を見る</a>
+              <?php else: ?>
+                <a href="contact.php" data-ga-event="work_service_click" data-ga-location="other">同じような制作を相談する</a>
+              <?php endif; ?>
+            </aside>
+          <?php endif; ?>
           <?php
           // ==========================================
           //  FAQ（よくあるご質問）アコーディオン
@@ -587,7 +613,7 @@ $post = !empty($eid) ? microcms_get_entry($eid, $entry_type, $draft_key) : null;
 
         <?php
         // Fetch latest 4 posts from selected microCMS endpoint
-        $sidebar_posts = microcms_get($entry_endpoint . "?limit=4&orders=-publishedAt");
+        $sidebar_posts = microcms_get_list($entry_endpoint, "limit=4&orders=-publishedAt");
         ?>
 
         <?php

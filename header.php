@@ -77,18 +77,27 @@ $is_home_renewal = !empty($home_renewal);
   <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
   <meta name="format-detection" content="telephone=no">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <?php echo $page_head ?? ''; ?>
+  <?php if ($is_entry_page || $url === 'entry_list.php'): ?>
+    <link rel="preconnect" href="https://images.microcms-assets.io">
+  <?php endif; ?>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://use.fontawesome.com" crossorigin>
+  <link rel="stylesheet" href="css/icons/icons.css?v=<?= filemtime(__DIR__ . '/css/icons/icons.css') ?>">
   <link href="css/reset.css?v=<?= filemtime(__DIR__ . '/css/reset.css') ?>" rel="stylesheet">
   <link href="css/setting.css?v=<?= filemtime(__DIR__ . '/css/setting.css') ?>" rel="stylesheet">
-  <link href="css/style.css?v=<?= filemtime(__DIR__ . '/css/style.css') ?>" rel="stylesheet">
+  <?php
+  $style_file = in_array($url, ['index.php', 'entry.php', 'entry_list.php', 'service_blog.php', 'flyer-design.php'], true)
+      ? 'css/public.css' : 'css/style.css';
+  ?>
+  <link href="<?= $style_file ?>?v=<?= filemtime(__DIR__ . '/' . $style_file) ?>" rel="stylesheet">
   <link href="css/animation_scroll.css?v=<?= filemtime(__DIR__ . '/css/animation_scroll.css') ?>" rel="stylesheet">
-  <link href="https://use.fontawesome.com/releases/v6.1.2/css/all.css" rel="stylesheet">
+
   <link href="css/site-common-renewal.css?v=<?= filemtime(__DIR__ . '/css/site-common-renewal.css') ?>" rel="stylesheet">
   <?php echo $page_style ?? ''; ?>
-  <?php echo $page_head ?? ''; ?>
-  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru&family=Courgette&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <?php $font_css = 'https://fonts.googleapis.com/css2?family=Kiwi+Maru&amp;family=Courgette&amp;family=M+PLUS+Rounded+1c:wght@400;700&amp;display=swap'; ?>
+  <link rel="stylesheet" href="<?= $font_css ?>" media="print" onload="this.onload=null;this.media='all'">
+  <noscript><link rel="stylesheet" href="<?= $font_css ?>"></noscript>
 
   <!-- OGP -->
   <meta property="og:url" content="<?php echo htmlspecialchars($canonical_url, ENT_QUOTES, 'UTF-8'); ?>">
@@ -122,6 +131,8 @@ $is_home_renewal = !empty($home_renewal);
   $jsonld_local = [
     "@context" => "https://schema.org",
     "@type" => "LocalBusiness",
+    "@id" => "https://d-neko.com/#business",
+    "sameAs" => [$instagram, $youtube],
     "name" => $company,
     "description" => $description,
     "url" => "https://d-neko.com/",
@@ -143,47 +154,53 @@ $is_home_renewal = !empty($home_renewal);
   if (!empty($maplink)) {
     $jsonld_local["hasMap"] = $maplink;
   }
-  ?>
-  <script type="application/ld+json">
-    <?php echo json_encode($jsonld_local, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT); ?>
-  </script>
-  <?php if (!empty($page_structured_data) && is_array($page_structured_data)): ?>
-    <script type="application/ld+json">
-      <?php echo json_encode($page_structured_data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT); ?>
-    </script>
-  <?php endif; ?>
-  <?php if ($is_entry_page && !empty($entry_title)) : ?>
-    <!-- Structured Data: Article -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": "<?php echo htmlspecialchars($entry_title, ENT_QUOTES, 'UTF-8'); ?>",
-        "description": "<?php echo htmlspecialchars(!empty($entry_description) ? $entry_description : $description, ENT_QUOTES, 'UTF-8'); ?>",
-        "image": "<?php echo htmlspecialchars($head_og_image, ENT_QUOTES, 'UTF-8'); ?>",
-        "url": "<?php echo htmlspecialchars($canonical_url, ENT_QUOTES, 'UTF-8'); ?>",
-        "author": {
-          "@type": "Organization",
-          "name": "<?php echo htmlspecialchars($company, ENT_QUOTES, 'UTF-8'); ?>",
-          "url": "https://d-neko.com/"
-        },
-        "publisher": {
-          "@type": "Organization",
-          "name": "<?php echo htmlspecialchars($company, ENT_QUOTES, 'UTF-8'); ?>",
-          "logo": {
-            "@type": "ImageObject",
-            "url": "https://d-neko.com/<?php echo ltrim($img, '/'); ?>/logo.png"
-          }
-        }
-        <?php if (!empty($microcms_blog_entry->publishedAt)) : ?>,
-          "datePublished": "<?php echo htmlspecialchars($microcms_blog_entry->publishedAt, ENT_QUOTES, 'UTF-8'); ?>"
-        <?php endif; ?>
-        <?php if (!empty($microcms_blog_entry->updatedAt)) : ?>,
-          "dateModified": "<?php echo htmlspecialchars($microcms_blog_entry->updatedAt, ENT_QUOTES, 'UTF-8'); ?>"
-        <?php endif; ?>
+  $business_ref = ['@id' => $jsonld_local['@id']];
+  $schemas = [$jsonld_local];
+  if (!empty($page_structured_data)) $schemas[] = $page_structured_data;
+  if ($url === 'profile.php') {
+    $schemas[] = [
+      '@context' => 'https://schema.org', '@type' => 'ProfilePage', 'url' => $canonical_url,
+      'mainEntity' => [
+        '@type' => 'Person', '@id' => $canonical_url . '#person', 'name' => $name,
+        'jobTitle' => '代表', 'worksFor' => $business_ref,
+      ],
+    ];
+  }
+  if ($is_entry_page && !empty($entry_title) && empty($requested_draft_key)) {
+    $article = [
+      '@context' => 'https://schema.org',
+      '@type' => $requested_entry_type === 'works' ? 'CreativeWork' : 'BlogPosting',
+      'name' => $entry_title, 'headline' => $entry_title, 'description' => $head_meta_description,
+      'image' => $head_og_image, 'url' => $canonical_url, 'mainEntityOfPage' => $canonical_url,
+      'publisher' => $business_ref, 'author' => $business_ref,
+    ];
+    $writer = trim((string)($microcms_blog_entry->writer->name ?? ''));
+    if ($writer !== '' && $writer !== $company) {
+      $article['author'] = ['@type'=>'Person', 'name'=>$writer];
+      if (preg_replace('/[\s　]+/u', '', $writer) === preg_replace('/[\s　]+/u', '', $name)) {
+        $article['author']['url'] = 'https://d-neko.com/profile.php';
+        $article['author']['@id'] = 'https://d-neko.com/profile.php#person';
       }
-    </script>
-  <?php endif; ?>
+    }
+    if (!empty($microcms_blog_entry->publishedAt)) $article['datePublished'] = $microcms_blog_entry->publishedAt;
+    if (!empty($microcms_blog_entry->updatedAt)) $article['dateModified'] = $microcms_blog_entry->updatedAt;
+    $schemas[] = $article;
+  }
+  if (!$is_home_page && empty($page_noindex) && !empty($page_title) && (!$is_entry_page || !empty($entry_title))) {
+    $trail = [['ホーム', 'https://d-neko.com/']];
+    if ($is_entry_page) {
+      $trail[] = [$page_title, 'https://d-neko.com/entry_list.php?type=' . $requested_entry_type];
+    }
+    $trail[] = [$is_entry_page ? $entry_title : $page_title, $canonical_url];
+    $items = [];
+    foreach ($trail as $position => [$label, $location]) {
+      $items[] = ['@type'=>'ListItem', 'position'=>$position+1, 'name'=>$label, 'item'=>$location];
+    }
+    $schemas[] = ['@context'=>'https://schema.org', '@type'=>'BreadcrumbList', 'itemListElement'=>$items];
+  }
+  foreach ($schemas as $schema): ?>
+    <script type="application/ld+json"><?= json_encode($schema, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) ?></script>
+  <?php endforeach; ?>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-T46Y45V5X6"></script>

@@ -75,6 +75,12 @@
       clone.setAttribute('data-renewal-clone', position);
       clone.setAttribute('aria-hidden', 'true');
       clone.removeAttribute('id');
+      // 複製スライドは見た目を保ち、ページの主見出しは原本だけにする。
+      clone.querySelectorAll('h1').forEach(function (title) {
+        var copy = document.createElement('h2');
+        copy.innerHTML = title.innerHTML;
+        title.replaceWith(copy);
+      });
       clone.querySelectorAll('[id]').forEach(function (element) {
         element.removeAttribute('id');
       });

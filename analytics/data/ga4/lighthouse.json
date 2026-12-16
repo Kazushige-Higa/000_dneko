@@ -1,26 +1,34 @@
 {
   "mobile https://d-neko.com/": {
-    "measured_at": 1797388021,
-    "score": 83,
-    "lcp": 3767.491,
+    "measured_at": 1797406221,
+    "score": 74,
+    "lcp": 4529.487,
     "cls": 0,
-    "tbt": 16.5,
-    "fcp": 2975.831
+    "tbt": 36.5,
+    "fcp": 3006.019
   },
-  "mobile https://d-neko.com/entry_list.php": {
-    "measured_at": 1797388032,
-    "score": 78,
-    "lcp": 4527.346,
-    "cls": 0,
-    "tbt": 6.5,
-    "fcp": 3080.235
+  "mobile https://d-neko.com/entry_list.php?type=works": {
+    "measured_at": 1797406205,
+    "score": 68,
+    "lcp": 8150.651,
+    "cls": 0.0,
+    "tbt": 10.5,
+    "fcp": 3107.25
   },
-  "mobile https://d-neko.com/flyer-design.php": {
-    "measured_at": 1797388043,
-    "score": 81,
-    "lcp": 3882.254,
+  "mobile https://d-neko.com/service_blog.php": {
+    "measured_at": 1797406217,
+    "score": 73,
+    "lcp": 5819.716,
     "cls": 0,
     "tbt": 19,
-    "fcp": 3200.636
+    "fcp": 3025.037
+  },
+  "mobile https://d-neko.com/flyer-design.php": {
+    "measured_at": 1797406186,
+    "score": 74,
+    "lcp": 5197.843,
+    "cls": 0,
+    "tbt": 33.5,
+    "fcp": 3196.695
   }
 }

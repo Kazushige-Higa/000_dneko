@@ -226,14 +226,14 @@
   color: var(--dr-orange-dark);
 }
 
-.dr_hero_slide_primary h1 > span,
-.dr_hero_slide_primary h1 > strong {
+.dr_hero_slide_primary :is(h1, h2) > span,
+.dr_hero_slide_primary :is(h1, h2) > strong {
   display: block;
   white-space: nowrap;
 }
 
 @media (min-width: 821px) {
-  .dr_hero_slide_primary .dr_hero_copy h1 {
+  .dr_hero_slide_primary .dr_hero_copy :is(h1, h2) {
     font-size: clamp(26px, 3vw, 44px);
     letter-spacing: -.05em;
   }
@@ -1219,7 +1219,7 @@
     font-size: clamp(30px, 8vw, 43px);
   }
 
-  .dr_hero_slide_primary .dr_hero_copy h1 {
+  .dr_hero_slide_primary .dr_hero_copy :is(h1, h2) {
     font-size: clamp(25px, 7vw, 32px);
   }
 

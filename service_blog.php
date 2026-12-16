@@ -1,9 +1,9 @@
 <?php
 $page_title = "ホームページ制作サービス";
 $page_title_eng = "Service blog";
-$page_seo_title = "沖縄のホームページ制作｜個人事業主に寄り添うWeb制作";
-$page_description = "沖縄の個人事業主・小さなお店向けホームページ制作。企画、撮影、文章、デザイン、スマホ対応から公開後の更新・改善まで、私たちが一貫して支援します。";
-$page_style = "";
+$page_seo_title = "沖縄のホームページ制作・リニューアル｜中小企業・個人事業主向けの料金と実績";
+$page_description = "沖縄県宜野湾市のデザネコが、中小企業や個人事業主のホームページを制作。取材や撮影、文章作成から公開後の更新までお手伝いします。月額9,800円のプランは制作費0円、初回契約手数料5,000円（いずれも税別）。制作実績と料金を比較できます。";
+$page_head = '<link rel="preload" as="image" href="images/07.webp" fetchpriority="high">';
 $page_script = '';
 $footer_contact_variant = 'website_diagnosis';
 $page_structured_data = [
@@ -11,10 +11,12 @@ $page_structured_data = [
     '@type' => 'Service',
     'name' => 'ホームページ制作・運用サポート',
     'description' => $page_description,
-    'provider' => ['@type' => 'LocalBusiness', 'name' => 'デザネコ', 'url' => 'https://d-neko.com/'],
+    'provider' => ['@id' => 'https://d-neko.com/#business', '@type' => 'LocalBusiness', 'name' => 'デザネコ', 'url' => 'https://d-neko.com/'],
     'areaServed' => ['@type' => 'AdministrativeArea', 'name' => '沖縄県'],
     'offers' => [
         '@type' => 'Offer',
+        'url' => 'https://d-neko.com/service_blog.php#web-price',
+        'name' => 'サポートプラン（月額・税別）',
         'price' => '9800',
         'priceCurrency' => 'JPY',
         'description' => 'ホームページ制作費0円、月額9,800円、初回契約手数料5,000円のサポートプラン（税別）',
@@ -40,14 +42,30 @@ $page_structured_data = [
                 <span class="act03 blur fs_40 fs_sp20 line_height_14 tcenter white bold shadow font_kiwi">ずっと育てる、あなたのホームページにネコの手を</span>
             </h1>
             <ul class="slider_fullslider">
-                <li class="slide active"><img src='<?php echo $img; ?>/07.webp' alt='イメージ画像' loading='lazy'></li>
-                <li class="slide"><img src='<?php echo $img; ?>/10.webp' alt='イメージ画像' loading='lazy'></li>
-                <li class="slide"><img src='<?php echo $img; ?>/08.webp' alt='イメージ画像' loading='lazy'></li>
-                <li class="slide"><img src='<?php echo $img; ?>/09.webp' alt='イメージ画像' loading='lazy'></li>
+                <li class="slide active"><img src='<?php echo $img; ?>/07.webp' alt='' width="1820" height="1024" fetchpriority="high" loading="eager"></li>
+                <li class="slide"><img src='<?php echo $img; ?>/10.webp' alt='' loading='lazy' fetchpriority='low'></li>
+                <li class="slide"><img src='<?php echo $img; ?>/08.webp' alt='' loading='lazy' fetchpriority='low'></li>
+                <li class="slide"><img src='<?php echo $img; ?>/09.webp' alt='' loading='lazy' fetchpriority='low'></li>
             </ul>
         </div>
     </section>
 
+    <section class="web-guide" aria-labelledby="web-guide-title">
+        <h2 id="web-guide-title">沖縄でホームページを作ると、<wbr>いくらかかる？</h2>
+        <p>宜野湾市のデザネコでは、沖縄の中小企業や個人事業主の方に、公開後の更新を誰がするかに合わせてプランをご案内しています。</p>
+        <div class="web-guide-options">
+            <div>
+                <h3>公開後の更新も頼みたい方</h3>
+                <p>制作費0円、月額<strong>9,800円</strong>。6ページの制作に、取材・撮影、文章作成、サーバー・ドメイン代、公開後の修正も含みます。</p>
+            </div>
+            <div>
+                <h3>自分で更新したい方</h3>
+                <p>作りきりプランは6ページで<strong>180,000円</strong>。修正は3回まで。サーバー・ドメイン代は別途かかります。</p>
+            </div>
+        </div>
+        <p>どちらも初回契約手数料が別途5,000円かかります。表示価格はすべて税別です。制作期間の目安は通常2〜3週間です。</p>
+        <a href="#web-price" data-ga-event="web_price_click" data-ga-location="service_guide">追加ページの費用や各プランの違いを見る</a>
+    </section>
     <section>
         <div>
             <div class='space_3 space_sp4'></div>
@@ -83,6 +101,13 @@ $page_structured_data = [
             </div>
             <div class='space_3 space_sp4'></div>
         </div>
+    </section>
+
+    <section class="web-guide web-case" aria-labelledby="web-case-title">
+        <h2 id="web-case-title">初めてのお客さんが、お店に入る前に知りたいことは？</h2>
+        <p>浦添市屋富祖の「やふそ屋台村 ちょうちん横丁」さんの場合は、「屋台村って、外だと暑くない？」という疑問もそのひとつ。そこで、ホームページを開いてすぐの場所に「屋内で涼しい！」と載せました。</p>
+        <a href="entry.php?type=works&amp;eid=hx2b-tu75" data-ga-event="service_case_click" data-ga-location="web_case">5つの屋台の魅力をどう伝えたか、制作実績を見る</a>
+        <a href="works_archive.php" data-ga-event="web_works_click" data-ga-location="web_case">ほかのホームページ制作実績も見る</a>
     </section>
 
     <section aria-labelledby="service-diagnosis-title">
@@ -182,16 +207,16 @@ $page_structured_data = [
 
                 <div class="gallery_slider radius set4 left act blur">
                     <ul>
-                        <li><img src="<?php echo $img; ?>/blog01.webp" /></li>
-                        <li><img src="<?php echo $img; ?>/blog02.webp" /></li>
-                        <li><img src="<?php echo $img; ?>/blog03.webp" /></li>
-                        <li><img src="<?php echo $img; ?>/blog04.webp" /></li>
+                        <li><img src="<?php echo $img; ?>/blog01.webp" alt="" loading="lazy" decoding="async"></li>
+                        <li><img src="<?php echo $img; ?>/blog02.webp" alt="" loading="lazy" decoding="async"></li>
+                        <li><img src="<?php echo $img; ?>/blog03.webp" alt="" loading="lazy" decoding="async"></li>
+                        <li><img src="<?php echo $img; ?>/blog04.webp" alt="" loading="lazy" decoding="async"></li>
                     </ul>
                     <ul>
-                        <li><img src="<?php echo $img; ?>/blog01.webp" /></li>
-                        <li><img src="<?php echo $img; ?>/blog02.webp" /></li>
-                        <li><img src="<?php echo $img; ?>/blog03.webp" /></li>
-                        <li><img src="<?php echo $img; ?>/blog04.webp" /></li>
+                        <li><img src="<?php echo $img; ?>/blog01.webp" alt="" loading="lazy" decoding="async"></li>
+                        <li><img src="<?php echo $img; ?>/blog02.webp" alt="" loading="lazy" decoding="async"></li>
+                        <li><img src="<?php echo $img; ?>/blog03.webp" alt="" loading="lazy" decoding="async"></li>
+                        <li><img src="<?php echo $img; ?>/blog04.webp" alt="" loading="lazy" decoding="async"></li>
                     </ul>
                 </div>
                 <div class='space_3 space_sp1'></div>
@@ -212,7 +237,7 @@ $page_structured_data = [
         </div>
     </section>
 
-    <section>
+    <section id="web-price">
         <div class="bg_f2">
             <div class="single">
                 <div class="tcenter b_m5">
@@ -372,7 +397,7 @@ $page_structured_data = [
 
                         <li>
                             <div class="figure">
-                                <img src="<?php echo $img; ?>/w01.webp" alt="">
+                                <img src="<?php echo $img; ?>/w01.webp" alt="" loading="lazy">
                             </div>
                             <div class="speech act inleft">
                                 <p class="fs_size_m">何かあったときにすぐ相談できる、身近なサポートがほしい⋯</p>
@@ -380,7 +405,7 @@ $page_structured_data = [
                         </li>
                         <li>
                             <div class="figure">
-                                <img src="<?php echo $img; ?>/w02.webp" alt="">
+                                <img src="<?php echo $img; ?>/w02.webp" alt="" loading="lazy">
                             </div>
                             <div class="speech act inleft">
                                 <p class="fs_size_m">WordPressに興味はあるけど、操作や設定に自信がない⋯</p>
@@ -388,7 +413,7 @@ $page_structured_data = [
                         </li>
                         <li>
                             <div class="figure">
-                                <img src="<?php echo $img; ?>/w03.webp" alt="">
+                                <img src="<?php echo $img; ?>/w03.webp" alt="" loading="lazy">
                             </div>
                             <div class="speech act inleft">
                                 <p class="fs_size_m">ホームページを始めたいけど、何から始めたらいいかわからない⋯</p>
@@ -396,7 +421,7 @@ $page_structured_data = [
                         </li>
                         <li>
                             <div class="figure">
-                                <img src="<?php echo $img; ?>/w04.webp" alt="">
+                                <img src="<?php echo $img; ?>/w04.webp" alt="" loading="lazy">
                             </div>
                             <div class="speech act inleft">
                                 <p class="fs_size_m">副業・アフィリエイト・ライフスタイル発信など、目的に合ったホームページを育てたい⋯</p>
@@ -404,7 +429,7 @@ $page_structured_data = [
                         </li>
                         <li>
                             <div class="figure">
-                                <img src="<?php echo $img; ?>/w05.webp" alt="">
+                                <img src="<?php echo $img; ?>/w05.webp" alt="" loading="lazy">
                             </div>
                             <div class="speech act inleft">
                                 <p class="fs_size_m">ホームページを作ったはいいけど、更新やメンテナンスが続かず放置してしまった⋯</p>
@@ -412,7 +437,7 @@ $page_structured_data = [
                         </li>
                         <li>
                             <div class="figure">
-                                <img src="<?php echo $img; ?>/w06.webp" alt="">
+                                <img src="<?php echo $img; ?>/w06.webp" alt="" loading="lazy">
                             </div>
                             <div class="speech act inleft">
                                 <p class="fs_size_m"> “テンプレートっぽくない”デザインで、他と差をつけたい⋯</p>
@@ -420,7 +445,7 @@ $page_structured_data = [
                         </li>
                         <li>
                             <div class="figure">
-                                <img src="<?php echo $img; ?>/w07.webp" alt="">
+                                <img src="<?php echo $img; ?>/w07.webp" alt="" loading="lazy">
                             </div>
                             <div class="speech act inleft">
                                 <p class="fs_size_m">小さなお店や教室の情報発信に、手作り感のあるホームページを使いたい⋯</p>
@@ -428,7 +453,7 @@ $page_structured_data = [
                         </li>
                         <li>
                             <div class="figure">
-                                <img src="<?php echo $img; ?>/w08.webp" alt="">
+                                <img src="<?php echo $img; ?>/w08.webp" alt="" loading="lazy">
                             </div>
                             <div class="speech act inleft">
                                 <p class="fs_size_m">ネコの手も借りたい忙しさだけど、ちゃんとしたホームページを運営したい⋯</p>
@@ -571,6 +596,18 @@ $page_structured_data = [
 
                     <div class="sbox act blur">
                         <dl class='accordion'>
+                            <dt class='open'>月額プランの契約期間や解約について、事前に相談できますか？</dt>
+                            <dd class='panel'>
+                                <div class='inner'>
+                                    <p>はい。サポートプランの契約期間や解約時の費用については、<a href="contact.php">お問い合わせフォーム</a>からご相談ください。ご希望の利用期間が決まっていれば、あわせてお知らせください。</p>
+                                </div>
+                            </dd>
+                            <dt class='open'>今あるホームページをリニューアルできますか？</dt>
+                            <dd class='panel'>
+                                <div class='inner'>
+                                    <p>はい。<a href="contact.php?consultation=website-diagnosis" data-ga-event="free_diagnosis_click" data-ga-location="renewal_faq">無料ホームページ診断</a>で今のサイトを拝見します。「料金表が見つけにくい」「スマホから予約しづらい」など、気になるところを教えてください。どこを残して、どこを変えるとよいか、一緒に整理します。</p>
+                                </div>
+                            </dd>
                             <dt class='open'>WordPressって何ですか？よくわからないのですが、大丈夫でしょうか？</dt>
                             <dd class='panel'>
                                 <div class='inner'>
@@ -733,7 +770,7 @@ $page_structured_data = [
 
 <script>
     let currentIndex = 0;
-    const slides = document.querySelectorAll('.slide');
+    const slides = document.querySelectorAll('.slider_fullslider > .slide');
     const totalSlides = slides.length;
 
     function showNextSlide() {
@@ -742,7 +779,11 @@ $page_structured_data = [
         slides[currentIndex].classList.add('active');
     }
 
-    setInterval(showNextSlide, 5000);
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.addEventListener('load', () => setInterval(() => {
+            if (!document.hidden) showNextSlide();
+        }, 5000), {once: true});
+    }
 </script>
 <!-- ホームページ制作サービス -->
 

@@ -50,6 +50,8 @@ if (!isset($GLOBALS['_loop_pv_data'])) {
   <ul class="<?php echo htmlspecialchars($loop_ul_class, ENT_QUOTES, 'UTF-8'); ?>">
     <?php foreach ($loop_posts as $loop_post): ?>
       <?php
+      $first_visible_image = !empty($prioritize_list_image);
+      $prioritize_list_image = false;
       // --- 公開日 ---
       $loop_date_source = !empty($loop_post->publishedAt)
           ? $loop_post->publishedAt
@@ -103,13 +105,13 @@ if (!isset($GLOBALS['_loop_pv_data'])) {
         <a href='entry.php?type=<?php echo urlencode($loop_post_type); ?>&eid=<?php echo urlencode($loop_post->id); ?>'>
           <figure class="img">
             <?php if (isset($loop_post->thumbnail->url)): ?>
-              <img src="<?php echo htmlspecialchars($loop_post->thumbnail->url, ENT_QUOTES, 'UTF-8'); ?>?w=200"
+              <img src="<?php echo htmlspecialchars($loop_post->thumbnail->url, ENT_QUOTES, 'UTF-8'); ?>?w=<?= $loop_show_desc ? 480 : 200 ?>&amp;auto=format"
                    alt="<?php echo htmlspecialchars($loop_post->title, ENT_QUOTES, 'UTF-8'); ?>"
-                   loading="lazy">
+                   <?= $first_visible_image ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"' ?> decoding="async">
             <?php else: ?>
               <img src="<?php echo $img; ?>/no-img.webp"
                    alt="<?php echo htmlspecialchars($loop_post->title, ENT_QUOTES, 'UTF-8'); ?>"
-                   loading="lazy">
+                   <?= $first_visible_image ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"' ?> decoding="async">
             <?php endif; ?>
           </figure>
           <div class="detail">

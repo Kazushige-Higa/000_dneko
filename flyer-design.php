@@ -3,7 +3,14 @@ $page_title = "沖縄のチラシデザインならデザネコへ｜名刺・�
 $page_title_eng = "Flyer Design";
 $page_description = "沖縄でチラシ・名刺・パンフレットのデザインを頼むならデザネコへ。宜野湾市を拠点に沖縄全島対応。修正は納品まで何度でもOK、撮影から印刷入稿までワンストップ。料金相場の解説つきで、初めての方・個人事業主の方も安心してご相談いただけます。";
 $page_style = '<link href="css/flyer-design.css?v=' . filemtime(__DIR__ . '/css/flyer-design.css') . '" rel="stylesheet">';
-$page_script = '';
+$page_head = '<link rel="preload" as="image" href="images/flyer-design/hero-collage-v2.webp" imagesrcset="images/flyer-design/hero-collage-760.webp 760w, images/flyer-design/hero-collage-v2.webp 1254w" imagesizes="(max-width: 600px) 94vw, 620px" fetchpriority="high">';
+$page_structured_data = [
+    '@context'=>'https://schema.org', '@type'=>'Service',
+    'name'=>'チラシ・名刺・パンフレットのデザイン', 'description'=>$page_description,
+    'areaServed'=>['@type'=>'AdministrativeArea','name'=>'沖縄県'],
+    'provider'=>['@id'=>'https://d-neko.com/#business'],
+    'url'=>'https://d-neko.com/flyer-design.php',
+];
 $faq_items = [
     [
         'question' => '沖縄県内なら、どのエリアでも対応してもらえますか？',
@@ -74,6 +81,8 @@ $faq_schema = [
 
             <div class="fd_hero_visual">
                 <img class="fd_hero_collage" src="<?php echo $img; ?>/flyer-design/hero-collage-v2.webp"
+                    srcset="images/flyer-design/hero-collage-760.webp 760w, images/flyer-design/hero-collage-v2.webp 1254w"
+                    sizes="(max-width: 600px) 94vw, 620px"
                     alt="チラシ・ショップカードの制作物と黒猫のもじゃ・白猫のくるる" width="1254" height="1254"
                     fetchpriority="high">
             </div>
@@ -239,6 +248,7 @@ $faq_schema = [
                 <h2 id="fd_works_title">チラシ・フライヤーの制作事例</h2>
             </div>
 
+            <p class="web-case-link"><a href="entry.php?type=works&amp;eid=ta6c_ctzju9q" data-ga-event="service_case_click" data-ga-location="flyer_case">浦添市のアンティアンズ様のオープン告知チラシとメニューを見る</a></p>
             <div class="fd_index_works">
                 <?php
                 // index.phpの制作実績欄と同じデータ・表示ロジックを使用

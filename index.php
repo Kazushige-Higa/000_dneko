@@ -1,7 +1,7 @@
 <?php
 $home_renewal = true;
 $page_title = "沖縄のホームページ制作ならデザネコ｜制作費0円・月額9,800円";
-$page_description = "沖縄の小さなお店・個人事業主向けホームページ制作。ホームページ制作費0円、月額9,800円（税別）で、取材・撮影・文章・デザイン・公開後の更新まで私たちが伴走します。別途、初回契約手数料5,000円。";
+$page_description = "沖縄の中小企業・個人事業主向けホームページ制作。ホームページ制作費0円、月額9,800円（税別）で、取材・撮影・文章・デザイン・公開後の更新まで私たちが伴走します。別途、初回契約手数料5,000円。";
 $page_og_image = "https://d-neko.com/images/home-renewal/ogp-home.jpg";
 $page_style = '';
 $page_head = '<link rel="preload" as="image" href="images/home-renewal/hero-web-mobile.webp" type="image/webp" media="(max-width: 600px)" fetchpriority="high">'
@@ -13,6 +13,7 @@ $page_structured_data = [
   'name' => 'ホームページ制作・運用サポート',
   'description' => $page_description,
   'provider' => [
+    '@id' => 'https://d-neko.com/#business',
     '@type' => 'LocalBusiness',
     'name' => 'デザネコ',
     'url' => 'https://d-neko.com/',
@@ -31,11 +32,11 @@ $page_structured_data = [
 ];
 include_once './header.php';
 
-$portfolio_response = microcms_get_list("/works", "limit=8&orders=-publishedAt");
+$portfolio_response = microcms_get_list("/works", "limit=8&orders=-publishedAt&fields=id,title,thumbnail,category,publishedAt,createdAt,updatedAt");
 $portfolio_posts = ($portfolio_response && !empty($portfolio_response->contents)) ? $portfolio_response->contents : [];
-$blog_response = microcms_get_list("/blog", "limit=8&orders=-publishedAt");
+$blog_response = microcms_get_list("/blog", "limit=8&orders=-publishedAt&fields=id,title,thumbnail,category,publishedAt,createdAt,updatedAt");
 $blog_posts = ($blog_response && !empty($blog_response->contents)) ? $blog_response->contents : [];
-$column_response = microcms_get_list("/column", "limit=8&orders=-publishedAt");
+$column_response = microcms_get_list("/column", "limit=8&orders=-publishedAt&fields=id,title,thumbnail,category,publishedAt,createdAt,updatedAt");
 $column_posts = ($column_response && !empty($column_response->contents)) ? $column_response->contents : [];
 $home_notices = [
   [
@@ -57,7 +58,7 @@ if (!function_exists('dneko_home_thumbnail')) {
   function dneko_home_thumbnail($post, $width = 640)
   {
     if (isset($post->thumbnail->url) && $post->thumbnail->url !== '') {
-      return dneko_home_escape($post->thumbnail->url) . '?w=' . (int)$width;
+      return dneko_home_escape($post->thumbnail->url) . '?auto=format&amp;w=' . (int)$width;
     }
     return 'images/no-img.webp';
   }
@@ -90,9 +91,9 @@ if (!function_exists('dneko_home_category')) {
                 <img src="images/home-renewal/hero-web.webp" alt="" width="1672" height="941" loading="eager" fetchpriority="high" decoding="async">
               </picture>
               <div class="dr_hero_copy">
-                <p>沖縄の小さなお店・個人事業主向け</p>
+                <p>沖縄の中小企業・個人事業主向け</p>
                 <h1><span>作って終わらない。</span><strong>ホームページ制作</strong></h1>
-                <span>ホームページ制作費0円・月額9,800円（税別）。<br>取材・撮影・文章・公開後の更新まで伴走します。</span>
+                <span>制作費0円・月額9,800円（税別）<br>取材・撮影、文章作成から<br>公開後の更新までお任せください。</span>
                 <a href="service_blog.php" data-ga-event="web_service_click" data-ga-location="hero">サービスを見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
               </div>
             </article>
@@ -401,7 +402,7 @@ if (!function_exists('dneko_home_category')) {
 </div>
 
 <aside class="dr_mobile_conversion" aria-label="ホームページ制作の無料相談">
-  <a href="service_blog.php" data-ga-event="web_service_click" data-ga-location="mobile_sticky">料金を見る</a>
+  <a href="service_blog.php#web-price" data-ga-event="web_service_click" data-ga-location="mobile_sticky">料金を見る</a>
   <a href="contact.php?consultation=website-diagnosis" data-ga-event="free_diagnosis_click" data-ga-location="mobile_sticky">無料診断を相談</a>
 </aside>
 

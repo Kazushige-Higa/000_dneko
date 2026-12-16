@@ -92,7 +92,7 @@
             $archive_total = 0;
 
             do {
-                $archive_response = microcms_get($archive_endpoint . "?limit=" . $archive_limit . "&offset=" . $archive_offset);
+                $archive_response = microcms_get_list($archive_endpoint, "fields=publishedAt,createdAt&limit=" . $archive_limit . "&offset=" . $archive_offset);
                 if (!$archive_response || empty($archive_response->contents)) {
                     break;
                 }
