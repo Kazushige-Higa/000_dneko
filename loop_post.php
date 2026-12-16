@@ -19,6 +19,9 @@ $loop_ul_class      = isset($loop_ul_class)      ? $loop_ul_class      : 'post_l
 $loop_show_desc     = isset($loop_show_desc)      ? $loop_show_desc     : true;
 $loop_empty_message = isset($loop_empty_message)  ? $loop_empty_message : '';
 
+// 正方形の表示枠に合わせ、縦長の作品も切り取らず長辺で制限する。
+$loop_edge = $loop_show_desc ? 400 : 200;
+
 // --- いいね数・閲覧数をJSONから一括読み込み（1ページに複数回 include されてもファイルI/Oは1回） ---
 if (!isset($GLOBALS['_loop_likes_data'])) {
     $GLOBALS['_loop_likes_data'] = [];
@@ -105,7 +108,7 @@ if (!isset($GLOBALS['_loop_pv_data'])) {
         <a href='entry.php?type=<?php echo urlencode($loop_post_type); ?>&eid=<?php echo urlencode($loop_post->id); ?>'>
           <figure class="img">
             <?php if (isset($loop_post->thumbnail->url)): ?>
-              <img src="<?php echo htmlspecialchars($loop_post->thumbnail->url, ENT_QUOTES, 'UTF-8'); ?>?w=<?= $loop_show_desc ? 480 : 200 ?>&amp;auto=format"
+              <img src="<?php echo htmlspecialchars($loop_post->thumbnail->url, ENT_QUOTES, 'UTF-8'); ?>?w=<?= $loop_edge ?>&amp;h=<?= $loop_edge ?>&amp;fit=max&amp;auto=format&amp;q=72"
                    alt="<?php echo htmlspecialchars($loop_post->title, ENT_QUOTES, 'UTF-8'); ?>"
                    <?= $first_visible_image ? 'fetchpriority="high" loading="eager"' : 'loading="lazy"' ?> decoding="async">
             <?php else: ?>
