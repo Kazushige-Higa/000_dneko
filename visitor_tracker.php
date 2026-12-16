@@ -162,9 +162,11 @@ function vt_behavior_label(array $v): string {
 }
 
 /* ================================================================
- * GET ?action=stats  — ダッシュボード用集計（内部IP制限なし、認証不要）
+ * GET ?action=stats  — ダッシュボード用集計（ログイン必須）
  * ================================================================ */
 if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'stats') {
+    require_once __DIR__ . '/analytics/auth.php';
+    requireAnalyticsApi();
     $data = vt_load();
     vt_cleanup($data);
 
@@ -172,8 +174,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'stats')
     $hot_list = [];
     $total_score = 0;
     $total_count = 0;
+    $actions = array_fill_keys(['scroll_50', 'scroll_90', 'stay_60', 'stay_120', 'line_click', 'contact_click'], 0);
+    $since = time() - 30 * 86400;
 
     foreach ($data as $vid => $v) {
+        foreach (($v['events'] ?? []) as $event) {
+            $name = $event['e'] ?? '';
+            if (is_string($name) && isset($actions[$name]) && ($event['ts'] ?? 0) >= $since) {
+                $actions[$name]++;
+            }
+        }
         $score = (int)($v['score'] ?? 0);
         $t     = score_tier($score)['tier'];
         $dist[$t]++;
@@ -201,6 +211,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['action'] ?? '') === 'stats')
     $hot_list = array_slice($hot_list, 0, 15);
 
     echo json_encode([
+        'actions'    => $actions,
         'total'      => $total_count,
         'avg_score'  => $total_count ? round($total_score / $total_count, 1) : 0,
         'dist'       => $dist,

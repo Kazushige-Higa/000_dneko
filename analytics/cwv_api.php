@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/auth.php';
+requireAnalyticsApi();
 /**
  * Core Web Vitals 取得 API (cwv_api.php)
  *

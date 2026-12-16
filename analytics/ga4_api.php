@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/auth.php';
+requireAnalyticsApi();
 ob_start(); // 意図しない出力をバッファして headers already sent を防ぐ
 /**
  * GA4 ダッシュボード用 データ取得 API (ga4_api.php)
