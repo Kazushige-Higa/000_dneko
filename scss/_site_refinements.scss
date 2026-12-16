@@ -226,3 +226,42 @@ footer .dr_footer_legal a:focus-visible { outline: 2px solid currentColor; outli
   html body .service_diagnosis_cta h2 { font-size: 26px; }
   html body .service_diagnosis_cta p { font-size: 16px; }
 }
+
+.entry_detail {
+  .blog_article h2, #countPost h2, #dn-related-title {
+    font: 700 clamp(19px, 2vw, 21px)/1.55 "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    overflow-wrap: anywhere;
+    :is(span, strong, em, a) { font: inherit; color: inherit; }
+  }
+  #countPost {
+    h2 { padding: .65em .8em; margin: 1.7em 0 1em; }
+    h3 { font-size: 18px; }
+    :is(strong, b, .orange, .base_color, h3, h4, h5, h6, li > a, td > a),
+    [style*="color: orange" i], [style*="color:orange" i],
+    [style*="#f9b104" i], [style*="#f7871f" i], [style*="#ff9900" i] {
+      font-weight: 700;
+    }
+  }
+  #dn-related-title { gap: 10px; padding: 14px; margin: 0 0 18px; }
+  .dn-related {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    @media (max-width: 960px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    > li { min-width: 0; border-radius: 12px; }
+    .detail { padding: 10px 2px 2px; }
+    .title {
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--dr-ink);
+      overflow-wrap: anywhere;
+      margin: 0;
+    }
+    a:hover .title, a:focus-visible .title { text-decoration: underline; }
+    .post_meta { display: none; }
+  }
+}

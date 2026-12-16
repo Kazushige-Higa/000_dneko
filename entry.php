@@ -30,13 +30,10 @@ $entry_endpoint = ($entry_type === 'works') ? "/works" : (($entry_type === 'colu
 $list_back_link = "entry_list.php?type=" . urlencode($entry_type);
 if ($entry_type === 'works') {
   $list_back_text = "制作実績一覧へ戻る";
-  $related_heading = "関連制作実績";
 } elseif ($entry_type === 'column') {
   $list_back_text = "コラム一覧へ戻る";
-  $related_heading = "関連コラム";
 } else {
   $list_back_text = "記事一覧へ戻る";
-  $related_heading = "関連記事";
 }
 // 記事取得（draftKey がある場合は下書きプレビュー、ない場合は公開版のみ）
 // microcms_get_entry() 経由で取得することで、draftKey なしのアクセスでは
@@ -309,7 +306,7 @@ $post = $microcms_blog_entry;
             <div class="space_5 space_sp2"></div>
             <div class="sbox">
               <h2 class="line_height_14 tcenter b_m3">
-                <span class="fs_30 fs_sp25 font_kiwi">よくあるご質問</span>
+                <span>よくあるご質問</span>
               </h2>
               <dl class="accordion">
                 <?php foreach ($post->faq as $faq_item): ?>
@@ -602,28 +599,23 @@ $post = $microcms_blog_entry;
           </nav>
         <?php endif; ?>
 
-        <div class='flex a_center base_color line_height_12 p5 bg_white j_center b_m10'>
-          <span class='r_m5'>
-            <img width='40px' src='<?php echo $img; ?>/favicon.png' alt='favicon' loading='lazy'>
-          </span>
-          <span class='fs_30 fs_sp25'>
-            <?php echo htmlspecialchars($related_heading, ENT_QUOTES, 'UTF-8'); ?>
-          </span>
-        </div>
-
         <?php
-        // Fetch latest 4 posts from selected microCMS endpoint
-        $sidebar_posts = microcms_get_list($entry_endpoint, "limit=4&orders=-publishedAt");
-        ?>
-
-        <?php
-        $loop_posts = ($sidebar_posts && !empty($sidebar_posts->contents)) ? $sidebar_posts->contents : [];
-        $loop_type = $entry_type;
-        $loop_ul_class = 'post_list_card grid set2 sp2 gap1';
-        $loop_show_desc = false;
-        $loop_empty_message = '';
-        include 'loop_post.php';
-        ?>
+        require_once __DIR__ . '/related-posts.php';
+        $loop_posts = dn_related_posts($post, $entry_type, $draft_key !== '');
+        if ($loop_posts): ?>
+          <section aria-labelledby="dn-related-title">
+            <h2 id="dn-related-title" class="flex a_center base_color j_center bg_white">
+              <img width="32" height="32" src="<?= $img ?>/favicon.png" alt="" loading="lazy">
+              オススメ記事
+            </h2>
+            <?php
+            $loop_type = $entry_type;
+            $loop_ul_class = 'post_list_card dn-related';
+            $loop_show_desc = false;
+            include 'loop_post.php';
+            ?>
+          </section>
+        <?php endif; ?>
 
       <?php else: ?>
         <article class="blog_article">
@@ -640,7 +632,7 @@ $post = $microcms_blog_entry;
   </div>
 </div>
 
-<script src="js/blog_cms.js" defer></script>
+<script src="js/blog_cms.js?v=<?= filemtime(__DIR__ . '/js/blog_cms.js') ?>" defer></script>
 
 <?php if ($post): ?>
   <script>

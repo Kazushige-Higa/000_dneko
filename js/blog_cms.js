@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", function () {
       tocWrapper ? tocWrapper.getAttribute("data-anchors") : "",
     );
     var contentRoot =
-      (tocWrapper && tocWrapper.closest("#countPost")) || document;
+      (tocWrapper && tocWrapper.closest("#countPost, .blog_article")) || document;
     var headings = Array.from(
       contentRoot.querySelectorAll(headingSelector),
     ).filter(function (heading) {

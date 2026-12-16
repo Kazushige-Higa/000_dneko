@@ -13,7 +13,7 @@ if (!isset($dr_navigation_items)) {
         <div class="single03">
 
             <div class='flexbox'>
-                <div class='width_3 width_sp10'>
+                <div class='width_3 width_sp10 dn-footer-brand'>
                     <div class="b_m5 tcenter">
                         <img src='<?php echo $img; ?>/logo.png' alt='<?php echo $company; ?>' width='424' height='160' loading='lazy' decoding='async'>
                     </div>
@@ -22,7 +22,7 @@ if (!isset($dr_navigation_items)) {
 
                         <!-- // youtube -->
                         <li class="youtube">
-                            <a href="<?php echo htmlspecialchars($youtube, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="nofollow noopener noreferrer">
+                            <a aria-label="YouTube" href="<?php echo htmlspecialchars($youtube, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="nofollow noopener noreferrer">
                                 <svg id="a" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.1 13.37">
                                     <path class="b" d="M18.7,2.09c-.22-.82-.87-1.47-1.69-1.69-1.49-.4-7.46-.4-7.46-.4,0,0-5.97,0-7.46,.4-.82,.22-1.47,.87-1.69,1.69-.4,1.49-.4,4.6-.4,4.6,0,0,0,3.11,.4,4.6,.22,.82,.87,1.47,1.69,1.69,1.49,.4,7.46,.4,7.46,.4,0,0,5.97,0,7.46-.4,.82-.22,1.47-.87,1.69-1.69,.4-1.49,.4-4.6,.4-4.6,0,0,0-3.11-.4-4.6ZM7.64,9.55V3.82l4.96,2.86-4.96,2.86Z" />
                                 </svg>
@@ -30,7 +30,7 @@ if (!isset($dr_navigation_items)) {
                         </li>
                         <!-- // instagram -->
                         <li class="instagram">
-                            <a href="<?php echo htmlspecialchars($instagram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="nofollow noopener noreferrer"
+                            <a aria-label="Instagram" href="<?php echo htmlspecialchars($instagram, ENT_QUOTES, 'UTF-8'); ?>" target="_blank" rel="nofollow noopener noreferrer"
                                 onclick="gtag('event','instagram_click',{'event_category':'sns','event_label':'footer_icon'})">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18 17.9">
                                     <g>
@@ -41,7 +41,7 @@ if (!isset($dr_navigation_items)) {
                         </li>
                         <!-- // line -->
                         <li class="line">
-                            <a href="<?php echo htmlspecialchars($dr_line_url, ENT_QUOTES, 'UTF-8'); ?>" target='_blank' rel='noopener'
+                            <a aria-label="LINE" href="<?php echo htmlspecialchars($dr_line_url, ENT_QUOTES, 'UTF-8'); ?>" target='_blank' rel='noopener'
                                 onclick="gtag('event','line_click',{'event_category':'contact','event_label':'footer_icon'})">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 18.9 18.12">
                                     <path d="M18.9,7.7C18.9,3.4,14.6,0,9.4,0S0,3.4,0,7.7c0,3.8,3.4,7,7.9,7.6,.3,.1,.7,.2,.8,.5,.1,.2,.1,.6,0,.9,0,0-.1,.7-.1,.8,0,.2-.2,.9,.8,.5s5.4-3.2,7.4-5.5h0c1.4-1.6,2.1-3.1,2.1-4.8Zm-13.2,2.5h-1.9c-.3,0-.5-.2-.5-.5v-3.8c0-.3,.2-.5,.5-.5s.5,.2,.5,.5v3.3h1.4c.3,0,.5,.2,.5,.5s-.2,.5-.5,.5Zm2-.5c0,.3-.2,.5-.5,.5s-.5-.2-.5-.5v-3.8c0-.3,.2-.5,.5-.5s.5,.2,.5,.5v3.8Zm4.5,0c0,.2-.1,.4-.3,.5h-.2c-.2,0-.3-.1-.4-.2l-1.9-2.6v2.3c0,.3-.2,.5-.5,.5s-.5-.2-.5-.5v-3.8c0-.2,.1-.4,.3-.5h.2c.2,0,.3,.1,.4,.2l1.9,2.6v-2.3c0-.3,.2-.5,.5-.5s.5,.2,.5,.5v3.8Zm3-2.4c.3,0,.5,.2,.5,.5s-.2,.5-.5,.5h-1.4v.9h1.4c.3,0,.5,.2,.5,.5s-.2,.5-.5,.5h-1.9c-.3,0-.5-.2-.5-.5v-1.9h0v-1.9h0c0-.3,.2-.5,.5-.5h1.9c.3,0,.5,.2,.5,.5s-.2,.5-.5,.5h-1.4v.9h1.4Z" />
