@@ -323,7 +323,7 @@ $post = $microcms_blog_entry;
 
           <?php
           // ==========================================
-          //  CTA / アフィリエイトボックス（ランキング対応）
+          //  CTA / アフィリエイトボックス
           //  blog APIの繰り返しフィールド「product」（旧「cta」）から取得
           //  microCMS側のフィールドIDがどちらでも動くようにしてある
           //  データがない記事では何も表示されない
@@ -338,10 +338,7 @@ $post = $microcms_blog_entry;
           ?>
             <div class="space_5 space_sp2"></div>
             <div class="cta-box-section">
-              <?php foreach ($cta_items as $cta_index => $cta_item):
-                $rank_num = $cta_index + 1;
-                $rank_class = ($rank_num <= 3) ? 'rank-' . $rank_num : 'rank-other';
-
+              <?php foreach ($cta_items as $cta_item):
                 // 商品画像は「画像フィールド（オブジェクト）」「テキストフィールド（URL文字列）」の
                 // どちらで登録されていても拾えるようにする
                 $cta_image_url = '';
@@ -368,8 +365,6 @@ $post = $microcms_blog_entry;
                 $recommend = isset($cta_item->recommend) && trim((string)$cta_item->recommend) !== '' ? trim((string)$cta_item->recommend) : '';
               ?>
                 <div class="cta-box">
-                  <span class="cta-rank <?php echo $rank_class; ?>"><?php echo $rank_num; ?></span>
-
                   <?php if ($has_image): ?>
                     <div class="cta-image">
                       <img src="<?php echo htmlspecialchars($cta_image_src, ENT_QUOTES, 'UTF-8'); ?>" alt="<?php echo htmlspecialchars($cta_item->name ?? '', ENT_QUOTES, 'UTF-8'); ?>" loading="lazy">
