@@ -54,7 +54,7 @@ require __DIR__.'/header.php';
       <div class="meadow"><div class="wrap">
         <h2 class="leaf" id="rank-label">あなたの強み TOP 5</h2>
         <div class="tiles" id="topfive"></div>
-        <p class="note">各項目を押すと、日常での活かし方を読めます。<br>回答の合計点が同じ強みは同順位です。順位が低くても、苦手とは限りません。</p>
+        <p class="note">各項目を押すと、日常での活かし方を読めます。<br>合計点が同じ場合は「とてもそう思う」、次に「ややそう思う」の回答が多い順に表示します。<br>それでも同じ場合は、強み一覧の掲載順で並べます。順位が低くても、苦手とは限りません。</p>
         <details><summary class="outline">すべての結果を見る</summary><div id="ranking"></div></details>
       </div></div>
       <div class="wrap action">

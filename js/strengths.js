@@ -182,28 +182,26 @@ function ask(first=false) {
 
 function finish() {
   const {order,answers}=session;
-  const scores=strengths.map(()=>0);
-  order.forEach((q,i)=>scores[Math.floor(q/10)]+=answers[i]);
-  const results=strengths.map((s,i)=>({s,score:scores[i],rank:1+scores.filter(x=>x>scores[i]).length}))
-    .sort((a,b)=>b.score-a.score);
+  const results = strengths.map(s => ({s, score: 0, counts: [0,0,0,0,0,0]}));
+  order.forEach((q,i) => {
+    const result = results[Math.floor(q/10)];
+    result.score += answers[i];
+    result.counts[answers[i]]++;
+  });
+  // Compare strong agreement first. Use the visible catalog order for identical responses.
+  results.sort((a,b) => b.score - a.score ||
+    b.counts[5] - a.counts[5] || b.counts[4] - a.counts[4] ||
+    catalog.indexOf(a.s) - catalog.indexOf(b.s));
+  results.forEach((result,i) => { result.rank = i + 1; });
   try { localStorage.removeItem(key(order.length)); } catch { /* No persistent storage. */ }
   const first=results[0].s;
-  const tied=results[1].rank===1;
-  el('title').replaceChildren(...(tied ? ['同率１位の強みがあります'] : ['あなたの強みは「',node('em',first.name),'」です']));
-  el('description').textContent=tied?'同じ点数の強みから、自分らしいと感じるものを探してみましょう。':first.desc;
-  // Include everyone tied at the cutoff, even when every score is identical.
-  highlights=results.filter(r=>r.rank<=5);
-  el('rank-label').textContent=highlights.length>5 ? '上位の強み（同順位を含む）' : 'あなたの強み TOP 5';
-  if (results.every(r=>r.rank===1)) {
-    el('title').textContent='24の強みがすべて同点でした';
-    el('rank-label').textContent='24の強み';
-    el('tip').textContent='気になる強みを選び、最近その強みを使った場面を思い出してみましょう。';
-  }
+  el('title').replaceChildren('あなたの強みは「',node('em',first.name),'」です');
+  el('description').textContent = first.desc;
+  highlights = results.slice(0,5);
   el('topfive').replaceChildren(...highlights.map(r=>makeTile(r.s,r.rank)));
   el('ranking').replaceChildren(...results.map(r=>makeRow(r.s,r.rank+'位　')));
   el('ranking').parentElement.open=false;
-  if (results.at(-1).rank!==1) el('tip').textContent=tied?'上位の強みを一つ選んで、最近その強みを使った場面を思い出してみませんか？':
-    first.id==='love'?'身近な人に、最近やってみたいことを聞いてみませんか？':first.tips[0];
+  el('tip').textContent = first.id==='love'?'身近な人に、最近やってみたいことを聞いてみませんか？':first.tips[0];
   el('memo').value='';
   el('saved').textContent='';
   screen('result');
@@ -225,8 +223,7 @@ el('download').onclick=async()=>{
     lines.push(line);
   }
   canvas.width=1080;
-  const extra=(highlights.length-5)*78;
-  canvas.height=1070+extra+lines.length*60;
+  canvas.height=1070+lines.length*60;
   ctx.fillStyle='#fffbef';
   ctx.fillRect(0,0,1080,canvas.height);
   ctx.fillStyle='#203e16';
@@ -239,10 +236,10 @@ el('download').onclick=async()=>{
   } catch { /* Keep the text even if the illustration is unavailable. */ }
   highlights.forEach(({rank,s},i)=>ctx.fillText(rank+'位　'+s.name,540,535+78*i));
   ctx.fillStyle='#e5f1c9';
-  ctx.fillRect(48,910+extra,984,canvas.height-960-extra);
+  ctx.fillRect(48,910,984,canvas.height-960);
   ctx.fillStyle='#203e16';
-  ctx.fillText('明日からの一歩',540,980+extra);
-  lines.forEach((line,i)=>ctx.fillText(line,540,1040+extra+i*60,920));
+  ctx.fillText('明日からの一歩',540,980);
+  lines.forEach((line,i)=>ctx.fillText(line,540,1040+i*60,920));
   const link=node('a','');
   link.download='dneko-strengths.png';
   link.href=canvas.toDataURL('image/png');
