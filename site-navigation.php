@@ -41,7 +41,6 @@ if (!function_exists('dneko_navigation_items')) {
       ['label' => '制作内容・料金', 'href' => 'service_blog.php'],
       ['label' => 'ホームページ制作実績', 'href' => 'works_archive.php'],
       ['label' => '無料ホームページ診断', 'href' => 'contact.php?consultation=website-diagnosis'],
-      $strengths_link,
     ],
   ],
   [
