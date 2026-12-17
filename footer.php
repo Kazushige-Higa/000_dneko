@@ -51,14 +51,46 @@ if (!isset($dr_navigation_items)) {
 
 
                     </ul>
-            <nav class="dr_footer_legal tcenter" aria-label="法的情報">
-                <ul>
-                    <li><a href="privacypolicy.php">プライバシーポリシー</a></li>
-                    <li><a href="law.php">特定商取引法に基づく表記について</a></li>
-                </ul>
-            </nav>
-
-
+                    <nav class="dn-footer-mobile" aria-label="フッターナビゲーション">
+                        <?php
+                        // 子メニュー内にリンク先がない親ページ（ホームなど）も残す。
+                        $footer_destinations = [];
+                        foreach ($dr_navigation_items as $group) {
+                            foreach ($group['children'] ?? [] as $link) {
+                                $footer_destinations[$link['href']] = true;
+                            }
+                        }
+                        foreach ($dr_navigation_items as $group):
+                            $links = $group['children'] ?? [];
+                            if (!isset($footer_destinations[$group['href']])) {
+                                array_unshift($links, $group);
+                            }
+                        ?>
+                            <details name="footer-sections">
+                                <summary>
+                                    <i class="<?= htmlspecialchars($group['icon'], ENT_QUOTES, 'UTF-8') ?>" aria-hidden="true"></i>
+                                    <?= htmlspecialchars($group['label'], ENT_QUOTES, 'UTF-8') ?>
+                                </summary>
+                                <ul>
+                                    <?php foreach ($links as $link): ?>
+                                        <li>
+                                            <a href="<?= htmlspecialchars($link['href'], ENT_QUOTES, 'UTF-8') ?>"
+                                               <?= !empty($link['target_blank']) ? 'target="_blank" rel="noopener noreferrer"' : '' ?>
+                                               <?= dneko_navigation_tracking_attributes($link['href'], 'footer_mobile') ?>>
+                                                <?= htmlspecialchars($link['label'], ENT_QUOTES, 'UTF-8') ?>
+                                            </a>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
+                            </details>
+                        <?php endforeach; ?>
+                    </nav>
+                    <nav class="dr_footer_legal tcenter" aria-label="法的情報">
+                        <ul>
+                            <li><a href="privacypolicy.php">プライバシーポリシー</a></li>
+                            <li><a href="law.php">特定商取引法に基づく表記について</a></li>
+                        </ul>
+                    </nav>
                 </div>
                 <div class='width_6 width_sp10 pconly'>
                     <nav class="dr_footer_navigation tcenter bold" aria-label="フッターナビゲーション">
