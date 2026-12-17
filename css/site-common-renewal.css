@@ -1072,3 +1072,18 @@ footer .dn-footer-mobile { display: none; }
   }
   footer .dn-footer-brand .dr_footer_legal a { font-size: 14px; }
 }
+
+.dr_nav_dropdown .dr_nav_new {
+  display:inline-block;
+  margin-left: .55em;
+  padding: .2em .55em;
+  border-radius: 1em;
+  font: bold 11px/1.3 sans-serif;
+  color: white;
+  background: #c33c16;
+  vertical-align: middle;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dr_nav_new { animation: dr-new-pulse 1.7s ease-in-out infinite; }
+  @keyframes dr-new-pulse { 50% { opacity: .42; } }
+}

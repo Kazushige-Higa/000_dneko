@@ -4,14 +4,17 @@ if (!function_exists('dneko_navigation_items')) {
   {
     $contact_label = $website_diagnosis_context ? '無料ホームページ診断' : 'お問い合わせ・無料相談';
     $contact_href = $website_diagnosis_context ? 'contact.php?consultation=website-diagnosis' : 'contact.php';
+    $strengths_link = ['label' => '無料強み診断', 'href' => 'strengths.php', 'new' => true];
     $contact_children = $website_diagnosis_context
       ? [
         ['label' => '無料ホームページ診断', 'href' => 'contact.php?consultation=website-diagnosis'],
+        $strengths_link,
         ['label' => 'メールで相談する', 'href' => 'contact.php'],
       ]
       : [
         ['label' => 'メールで相談する', 'href' => 'contact.php'],
         ['label' => '無料ホームページ診断', 'href' => 'contact.php?consultation=website-diagnosis'],
+        $strengths_link,
       ];
     $contact_children[] = [
       'label' => 'LINEで相談する',
@@ -38,6 +41,7 @@ if (!function_exists('dneko_navigation_items')) {
       ['label' => '制作内容・料金', 'href' => 'service_blog.php'],
       ['label' => 'ホームページ制作実績', 'href' => 'works_archive.php'],
       ['label' => '無料ホームページ診断', 'href' => 'contact.php?consultation=website-diagnosis'],
+      $strengths_link,
     ],
   ],
   [
@@ -131,6 +135,9 @@ if (!function_exists('dneko_render_navigation')) {
         echo '<ul class="dr_nav_dropdown">';
         foreach ($item['children'] as $child) {
           $child_label = htmlspecialchars($child['label'], ENT_QUOTES, 'UTF-8');
+          if (!empty($child['new'])) {
+            $child_label .= ' <span class="dr_nav_new">NEW</span>';
+          }
           $child_href = htmlspecialchars($child['href'], ENT_QUOTES, 'UTF-8');
           $target = !empty($child['target_blank']) ? ' target="_blank" rel="noopener noreferrer"' : '';
           $child_tracking = dneko_navigation_tracking_attributes((string)$child['href'], 'global_navigation_dropdown');

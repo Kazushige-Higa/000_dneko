@@ -80,6 +80,7 @@ $staticPages = [
     '/about.php' => 'about.php',
     '/service_marutto.php' => 'service_marutto.php',
     '/moja-cat.php' => 'moja-cat.php',
+    '/strengths.php' => 'strengths.php',
     '/profile.php' => 'profile.php',
     '/voice.php' => 'voice.php',
     '/faq.php' => 'faq.php',
