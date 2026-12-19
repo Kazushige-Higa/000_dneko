@@ -271,7 +271,32 @@ $post = $microcms_blog_entry;
           <div id="countPost">
             <?php
             // 本文はサムネイルと目次の後。編集者が指定した読み込み方法は維持する。
-            echo preg_replace('/<img\b(?![^>]*\bloading\s*=)/i', '<img loading="lazy" decoding="async"', (string)($post->content ?? ''));
+            $rendered_content = preg_replace('/<img\b(?![^>]*\bloading\s*=)/i', '<img loading="lazy" decoding="async"', (string)($post->content ?? ''));
+            // 単独行のInstagram投稿・リールリンクを埋め込みiframeに変換する。
+            $rendered_content = preg_replace_callback(
+              '/<p(?:\s[^>]*)?>\s*<a\b[^>]*\bhref=["\'](https?:\/\/(?:www\.)?instagram\.com\/(?:[^\/\s"\']+\/)?(reel|p)\/([A-Za-z0-9_-]+)\/?(?:\?[^"\']*)?)["\'][^>]*>(.*?)<\/a>\s*<\/p>/is',
+              function ($m) {
+                $orig_url = $m[1];
+                $kind = strtolower($m[2]);
+                $code = $m[3];
+                $link_text = trim(strip_tags($m[4]));
+                if ($link_text === '' || preg_match('/^https?:\/\//i', $link_text)) {
+                  $link_text = ($kind === 'reel') ? 'Instagramで動画を見る' : 'Instagramで投稿を見る';
+                }
+                $embed_url = 'https://www.instagram.com/' . $kind . '/' . $code . '/embed/';
+                $height = ($kind === 'reel') ? 620 : 560;
+                return '<div class="instagram-embed-wrap" style="max-width:420px;width:100%;margin:1.5em auto;">'
+                  . '<iframe src="' . htmlspecialchars($embed_url, ENT_QUOTES, 'UTF-8') . '" title="Instagram投稿" loading="lazy" '
+                  . 'style="width:100%;height:' . $height . 'px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding:0;display:block;" '
+                  . 'scrolling="no" allowtransparency="true" allow="encrypted-media"></iframe>'
+                  . '<p style="margin:0.5em 0 0;text-align:center;font-size:0.85em;">'
+                  . '<a href="' . htmlspecialchars($orig_url, ENT_QUOTES, 'UTF-8') . '" target="_blank" rel="noopener noreferrer">'
+                  . htmlspecialchars($link_text, ENT_QUOTES, 'UTF-8')
+                  . '</a></p></div>';
+              },
+              $rendered_content
+            );
+            echo $rendered_content;
             ?>
           </div>
 
