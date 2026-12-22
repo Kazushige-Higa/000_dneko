@@ -396,11 +396,19 @@ if (!function_exists('dneko_home_category')) {
     </section>
 
     <section class="dr_section dr_strengths_banner" aria-labelledby="dr-strengths-title">
-      <div class="dr_section_heading dr_heading_green">
-        <p id="dr-strengths-title">もじゃとくるるの無料強み診断</p>
+      <div class="dr_strengths_panel">
+        <div class="dr_strengths_copy">
+          <div class="dr_section_heading dr_heading_green">
+            <p>もじゃとくるるの</p>
+            <h2 id="dr-strengths-title">無料強み診断</h2>
+          </div>
+          <p class="dr_section_lead">48問・登録なし。あなたの「1位」は何でしょうか？</p>
+          <div class="dr_conversion_actions">
+            <a class="dr_conversion_primary" href="strengths.php" data-ga-event="strengths_banner_click" data-ga-location="home"><i class="fa-solid fa-paw" aria-hidden="true"></i>無料でやってみる <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <img src="images/strengths/water.webp" width="1024" height="339" alt="" loading="lazy">
       </div>
-      <p class="dr_section_lead">48問・登録なし。あなたの「1位」は何でしょうか？🐾</p>
-      <a class="dr_conversion_primary" href="strengths.php" data-ga-event="strengths_banner_click" data-ga-location="home">無料でやってみる</a>
     </section>
 
     <?php include __DIR__ . '/home-media.php'; ?>

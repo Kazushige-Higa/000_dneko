@@ -310,11 +310,15 @@ $post = $microcms_blog_entry;
               <a href="entry.php?type=works&amp;eid=ta6c_ctzju9q" data-ga-event="column_work_click" data-ga-location="auntie_annes">アンティアンズ様のチラシとメニューの制作実績を見る</a>
             </aside>
           <?php elseif ($entry_type === 'blog' && $eid === 'sxll5_huouv'): ?>
-            <aside class="article-next">
-              <h3>強みが分かったら、次は「届け方」です</h3>
-              <p>僕の場合は、愛情を届ける方法がデザインでした。あなたの強みも、届け方が決まると仕事になります。「自分の強みを、どう仕事にすればいいか分からない」そんなときは、そばで一緒に考えるのがデザネコの仕事です。チラシ・ホームページ・AI活用まで、まずは話を聞かせてください。</p>
-              <a href="works_archive.php" data-ga-event="strengths_work_click" data-ga-location="strengths_article">制作実績を見る</a>
-              <a href="contact.php" data-ga-event="strengths_contact_click" data-ga-location="strengths_article">無料相談はこちら</a>
+            <aside class="article-next strengths-next" aria-labelledby="strengths-next-title">
+              <img src="images/strengths/sketch.webp" width="490" height="414" alt="" loading="lazy">
+              <h3 id="strengths-next-title">強みが分かったら、<wbr>次は「届け方」です</h3>
+              <p>僕の場合は、愛情を届ける方法がデザインでした。あなたの強みも、届け方が決まると仕事になります。</p>
+              <p>「自分の強みを、どう仕事にすればいいか分からない」そんなときは、そばで一緒に考えるのがデザネコの仕事です。チラシ・ホームページ・AI活用まで、まずは話を聞かせてください。</p>
+              <div class="strengths-next-actions">
+                <a href="works_archive.php" data-ga-event="strengths_work_click" data-ga-location="strengths_article">制作実績を見る <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                <a href="contact.php" data-ga-event="strengths_contact_click" data-ga-location="strengths_article">無料相談はこちら <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+              </div>
             </aside>
           <?php elseif ($entry_type === 'works'): ?>
             <aside class="article-next">
