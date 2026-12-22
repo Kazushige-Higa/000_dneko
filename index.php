@@ -395,6 +395,14 @@ if (!function_exists('dneko_home_category')) {
       </div>
     </section>
 
+    <section class="dr_section dr_strengths_banner" aria-labelledby="dr-strengths-title">
+      <div class="dr_section_heading dr_heading_green">
+        <p id="dr-strengths-title">もじゃとくるるの無料強み診断</p>
+      </div>
+      <p class="dr_section_lead">48問・登録なし。あなたの「1位」は何でしょうか？🐾</p>
+      <a class="dr_conversion_primary" href="strengths.php" data-ga-event="strengths_banner_click" data-ga-location="home">無料でやってみる</a>
+    </section>
+
     <?php include __DIR__ . '/home-media.php'; ?>
 
   </main>

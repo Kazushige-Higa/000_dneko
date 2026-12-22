@@ -309,6 +309,13 @@ $post = $microcms_blog_entry;
               <p>沖縄初出店に合わせて、デザネコがオープン告知のチラシとメニューを制作しました。</p>
               <a href="entry.php?type=works&amp;eid=ta6c_ctzju9q" data-ga-event="column_work_click" data-ga-location="auntie_annes">アンティアンズ様のチラシとメニューの制作実績を見る</a>
             </aside>
+          <?php elseif ($entry_type === 'blog' && $eid === 'sxll5_huouv'): ?>
+            <aside class="article-next">
+              <h3>強みが分かったら、次は「届け方」です</h3>
+              <p>僕の場合は、愛情を届ける方法がデザインでした。あなたの強みも、届け方が決まると仕事になります。「自分の強みを、どう仕事にすればいいか分からない」そんなときは、そばで一緒に考えるのがデザネコの仕事です。チラシ・ホームページ・AI活用まで、まずは話を聞かせてください。</p>
+              <a href="works_archive.php" data-ga-event="strengths_work_click" data-ga-location="strengths_article">制作実績を見る</a>
+              <a href="contact.php" data-ga-event="strengths_contact_click" data-ga-location="strengths_article">無料相談はこちら</a>
+            </aside>
           <?php elseif ($entry_type === 'works'): ?>
             <aside class="article-next">
               <?php if (preg_match('/ホームページ|ウェブ|webサイト/i', $work_subject)): ?>
