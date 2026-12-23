@@ -16,7 +16,7 @@ $page_script = '';
                 <p class="dnk_about_kicker">Design partner in Okinawa</p>
                 <h1 id="about-hero-title">沖縄の<span>「作って終わり」</span>を、<br>なくしたくて。</h1>
                 <p>デザインもホームページも、お渡しした日がゴールじゃないと思っています。</p>
-                <p>デザネコは、沖縄の小さな制作事務所です。取材から撮影、デザイン、公開したあとのお手伝いまで、私たちが一貫して対応しています。</p>
+                <p>デザネコは、沖縄の小さな制作事務所です。最初のご相談から、撮影・制作・公開後まで、同じ担当者が対応します。</p>
                 <p>お店のことも、おうちのことも、まとめて相談できる<span class="dnk_about_orange">「ネコの手」</span>でいたい。そう思ってやっています。</p>
                 <ul class="dnk_about_stats" aria-label="デザネコの実績">
                     <li><span class="dnk_about_stat_icon">🌺</span><strong>20<small>年</small></strong><em>デザイン・Web制作<br>の実績</em></li>

@@ -128,8 +128,8 @@ $page_script = '';
                 </li>
                 <li class="pf_strength_card is_orange">
                     <i class="fa-solid fa-user" aria-hidden="true"></i>
-                    <strong class="is_words">私たちで<br>一貫対応</strong>
-                    <p>企画・デザイン・制作・運用まで責任を持って対応します。</p>
+                    <strong class="is_words">同じ担当者が<br>一貫対応</strong>
+                    <p>最初のご相談から、撮影・制作・公開後まで、同じ担当者が対応します。</p>
                 </li>
                 <li class="pf_strength_card is_green">
                     <i class="fa-solid fa-location-dot" aria-hidden="true"></i>

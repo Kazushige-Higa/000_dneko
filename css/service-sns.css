@@ -1,0 +1,284 @@
+@charset "UTF-8";
+/* 営業のネコの手と共通の部品は service-sales.css に定義 */
+.sns_neko_page {
+  --rays: var(--sn-orange);
+  --sn-orange: #ee7308;
+  --sn-green: #208622;
+  --sn-border: #e9d9c1;
+  line-height: 1.65;
+}
+.sns_neko_page :is(ul,ol,ol li,ul li) { margin-left: 0; padding-left: 0; }
+.sns_neko_page .sales_neko_section { padding: 42px 0; }
+.sns_neko_page .sales_neko_heading { margin-bottom: 22px; }
+.sns_neko_page h2 span, .sns_neko_page h1 span { display: inline-block; }
+.sns_neko_page .sales_neko_en { text-align: center; font-size: 24px; }
+.sns_neko_page .sales_neko_cta_line { background: linear-gradient(#06972f,#008527); }
+.sns_neko_page .sales_neko_cta_line .fa-line { font-size: 1.6em; }
+
+/* 撮影と投稿 */
+.sns_neko_hero { padding: 44px 0 74px; min-height: 0; }
+.sns_neko_hero::after { display: none; }
+.sns_wave { position: absolute; inset: auto 0 -1px; width: 100%; height: 7%; }
+.sns_neko_hero_visual {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(60%, calc(50% + 132px));
+  mask-image: linear-gradient(90deg, transparent, #000 21%);
+}
+.sns_neko_page .sns_neko_hero_visual img { width: 100%; height: 100%; object-fit: cover; }
+.sns_neko_hero_copy { width: 47%; }
+.sns_neko_hero_copy .sales_neko_badge { margin-bottom: 5px; font-size: 16px; }
+.sns_neko_hero_copy .sales_neko_service_name { margin-bottom: 4px; }
+.sns_neko_hero_copy h1 {
+  margin-bottom: 12px;
+  font-size: min(3.52vw,41px);
+  letter-spacing: -0.025em;
+  line-height: 1.23;
+}
+.sns_neko_hero_copy h1 span { display: block; }
+.sns_neko_hero_copy .sales_neko_hero_lead { margin-bottom: 14px; line-height: 1.65; text-wrap: pretty; }
+.sns_neko_hero_points {
+  display: grid;
+  grid-template-columns: 1fr 1.28fr 1fr;
+  gap: 3%;
+  max-width: 430px;
+  margin-bottom: 18px;
+  text-align: center;
+}
+.sns_neko_hero_points > span {
+  display: grid;
+  align-items: center;
+  border: 1px solid #edd3a7;
+  border-radius: 18px;
+  background: #fff8ed;
+  padding: 7px 0;
+  color: var(--sn-ink);
+  line-height: 1.2;
+  font-weight: bold;
+}
+.sns_neko_hero_points strong { font-size: 29px; color: #d45d00; }
+.sns_neko_hero_points strong span { font-size: .55em; }
+.sns_neko_hero_points .is_text { font-size: 21px; }
+.sns_neko_actions .sales_neko_cta { width: min(100%,420px); font-size: 21px; padding: 13px 12px; }
+.sns_neko_actions .fa-chevron-right { margin-left: 5%; font-size: .8em; }
+
+/* お悩み・撮影・サービス */
+.sns_neko_page .sales_neko_worries { padding-top: 12px; }
+.sns_neko_page .sales_neko_worry_grid { gap: 12px 20px; }
+.sns_neko_page .sales_neko_worry_grid li { align-items: center; padding: 9px 16px; line-height: 1.45; }
+.sns_neko_page .sales_neko_check { background: none; box-shadow: none; font-size: 18px; }
+.sns_neko_page .sales_neko_worries_closing { margin-top: 20px; padding-block: 8px; }
+.sns_neko_reasons {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+  list-style: none;
+}
+.sns_neko_reasons .sales_neko_card { overflow: hidden; padding: 0 0 16px; }
+.sns_neko_reasons img { width: 100%; }
+.sns_neko_reasons h3 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 12px 6px;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.sns_neko_reasons h3 span, .sns_neko_options i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: var(--sn-orange);
+  color: white;
+}
+.sns_neko_reasons p { padding-inline: 16px; }
+.sns_neko_page .sales_neko_subblock { margin-top: 32px; }
+.sns_neko_page .sales_neko_subheading { margin: 0 0 16px; font-size: clamp(22px,2.6vw,32px); }
+.sns_neko_page .sales_neko_cards { gap: 14px; }
+.sns_neko_page .sales_neko_cards li {
+  display: grid;
+  align-content: center;
+  grid-template-columns: 15% 1fr;
+  column-gap: 14px;
+  padding: 16px;
+}
+.sns_neko_page .sales_neko_cards i {
+  grid-row: span 2;
+  place-self: center;
+  font-size: 34px;
+  color: var(--sn-orange);
+}
+.sns_neko_page .sales_neko_card p { line-height: 1.55; color: var(--sn-ink); }
+.sns_neko_note, .sns_neko_heading_lead {
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 5px 24px;
+  border-radius: 24px;
+  background: #ffebd1;
+  text-align: center;
+  font-size: 14px;
+}
+
+/* 比較表 */
+.sns_neko_price { scroll-margin-top: 96px; }
+.sns_neko_heading_lead { background: #faf1e3; font-size: 16px; }
+.sns_scroll_hint { display: none; }
+.sns_neko_plans { overflow-x: auto; border: 1px solid var(--sn-border); border-radius: 14px; }
+.sns_neko_plans table {
+  margin: 0;
+  width: 100%;
+  min-width: 736px;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  line-height: 1.4;
+}
+.sns_neko_plans :is(td,th) {
+  padding: 7px 10px;
+  border: 0;
+  border-right: 1px solid var(--sn-border);
+  border-bottom: 1px solid var(--sn-border);
+  background: white;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 15px;
+}
+.sns_neko_plans tr > :last-child { border-right: 0; }
+.sns_neko_plans tbody tr:last-child > * { border-bottom: 0; }
+.sns_neko_plans tr > :first-child { position: sticky; left: 0; width: 18%; background: #fcf7ef; }
+.sns_neko_plans tr > :nth-child(3) { background: #fff6eb; border-inline: 2px solid var(--sn-orange); }
+.sns_neko_plans thead tr > * { background: #f7eddd; font-size: 22px; }
+.sns_neko_plans thead th:nth-child(3) { background: var(--sn-orange); color: white; border-radius: 12px 12px 0 0; }
+.sns_neko_plans small { display: inline-block; font-size: 14px; }
+.sns_neko_plans tbody tr:last-child td:nth-child(3) { border-bottom: 2px solid var(--sn-orange); border-radius: 0 0 12px 12px; }
+.sns_neko_plans .sns_monthly > * { background: #ffedd8; font-size: 18px; font-weight: bold; }
+.sns_monthly strong { font-size: 32px; }
+.sns_monthly td:nth-child(3) { color: #d45d00; }
+.sns_neko_set {
+  display: flex;
+  align-items: center;
+  gap: 3%;
+  max-width: 920px;
+  margin: 24px auto;
+}
+.sns_neko_set strong {
+  flex: none;
+  display: grid;
+  align-items: center;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  padding: 12px 4%;
+  background: var(--sn-orange-soft);
+  border-radius: 14px;
+  font-size: 20px;
+  line-height: 1.35;
+}
+.sns_neko_set i { grid-row: span 2; font-size: 44px; color: var(--sn-orange); }
+.sns_neko_set strong span:last-child { font-size: 32px; color: #de6100; }
+.sns_neko_set > span { border-left: 1px solid #cdbda7; padding-left: 3%; }
+.sns_neko_page .sns_neko_set a { text-decoration: underline; color: inherit; }
+.sns_neko_options {
+  max-width: 980px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  border: 1px solid var(--sn-border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.sns_neko_options h3 { display: flex; justify-content: center; align-items: center; background: #faf1e3; font-size: 18px; }
+.sns_neko_options i { background: var(--sn-green); margin-right: 8px; }
+.sns_neko_options :is(dl,dd) { margin: 0; }
+.sns_neko_options dl > div { display: grid; grid-template-columns: 1fr 25%; }
+.sns_neko_options dl > div + div { border-top: 1px solid var(--sn-border); }
+.sns_neko_options :is(dt,dd) { padding: 6px 18px; border-left: 1px solid var(--sn-border); }
+.sns_neko_options dd { text-align: right; color: #d45d00; font-weight: bold; }
+.sns_neko_page .sns_neko_terms { width: fit-content; margin: 12px auto 0; padding-left: 1.5em; font-size: 14px; list-style: disc; }
+.sns_neko_terms li::marker { color: var(--sn-green); }
+
+/* お約束・流れ・よくある質問・相談 */
+.sns_neko_page .sns_neko_promises i,.sns_neko_page .sales_neko_flow_item i { color: var(--sn-green); }
+.sns_neko_promises h3,#sns-promise-title span:last-child { color: #db6000; }
+.sns_neko_promises h3 { font-size: 18px; margin-bottom: 6px; }
+.sns_neko_page .sales_neko_flow_item { padding: 18px 12px; }
+.sns_neko_page .sales_neko_flow_item i { display: block; position: absolute; top: 20px; left: 8%; font-size: 26px; }
+.sns_neko_page .sales_neko_step_badge { padding: 2px 12px; margin-bottom: 6px; }
+.sns_neko_page :is(#sns-price-title,#sns-flow-title,#sns-faq-title,#sns-promise-title,#sns-contact-title)::before,
+.sns_neko_page :is(#sns-price-title,#sns-flow-title,#sns-faq-title,#sns-promise-title,#sns-contact-title)::after {
+  content: "";
+  display: inline-block;
+  width: .6em;
+  height: .8em;
+  margin-inline: .3em;
+  vertical-align: middle;
+  background: linear-gradient(60deg,transparent 42%,var(--rays) 43% 55%,transparent 56%) top right / 65% 65%,
+              linear-gradient(35deg,transparent 42%,var(--rays) 43% 55%,transparent 56%) bottom left / 65% 45%;
+  background-repeat: no-repeat;
+
+}
+.sns_neko_page :is(#sns-price-title,#sns-flow-title,#sns-faq-title,#sns-promise-title,#sns-contact-title)::after { transform: scaleX(-1); }
+
+#sns-faq-title, #sns-promise-title, #sns-contact-title { --rays: var(--sn-green); }
+.sns_neko_page .sales_neko_faq_list { gap: 8px; }
+.sns_neko_page .sales_neko_faq_item { border-radius: 22px; }
+.sns_neko_page .sales_neko_faq_item summary { padding: 9px 20px; }
+.sns_neko_page .sales_neko_contact_box h2 { margin-bottom: 6px; }
+.sns_neko_page .sales_neko_contact_lead { margin-bottom: 18px; }
+
+@media (max-width: 1100px) {
+  .sns_neko_hero_copy .sales_neko_hero_lead { font-size: 14px; }
+  .sns_neko_hero_visual { width: 57%; }
+  .sns_neko_page .sales_neko_cards i { font-size: 28px; }
+  .sns_neko_options { grid-template-columns: 30% 1fr; }
+}
+@media (max-width: 960px) {
+  .sns_neko_hero { display: flex; flex-direction: column-reverse; padding: 0 0 54px; }
+  .sns_neko_hero_visual { position: static; width: 100%; mask-image: linear-gradient(black 90%,transparent); }
+  .sns_neko_page .sns_neko_hero_visual img { height: auto; max-height: 410px; object-position: 50% 40%; }
+  .sns_neko_hero_copy { width: min(100%,520px); margin: 0 auto; text-align: center; }
+  .sns_neko_hero_copy h1 { font-size: min(7.35vw,42px); }
+  .sns_neko_hero_copy .sales_neko_hero_lead { text-align: left; }
+  .sns_wave { height: 4%; }
+  .sns_neko_hero_points { margin-inline: auto; }
+  .sns_neko_page .sns_neko_promises { grid-template-columns: 1fr; }
+  .sns_neko_reasons { gap: 10px; }
+  .sns_neko_reasons h3 { font-size: 16px; }
+  .sns_neko_set strong { font-size: 16px; }
+  .sns_neko_set strong span:last-child { font-size: 24px; }
+  .sns_neko_options { display: block; }
+  .sns_neko_options h3 { padding: 10px; }
+}
+@media (max-width: 784px) {
+  .sns_scroll_hint { display: block; font-size: 13px; margin-bottom: 8px; text-align: center; }
+  .sns_neko_reasons { grid-template-columns: minmax(0,480px); justify-content: center; gap: 20px; }
+  .sns_neko_set { flex-direction: column; gap: 10px; }
+  .sns_neko_set > span { border: 0; padding: 0; font-size: 14px; }
+  .sns_neko_options dl > div { grid-template-columns: 1fr 95px; font-size: 14px; }
+  .sns_neko_options :is(dt,dd) { padding: 8px; align-content: center; }
+  .sns_neko_plans :is(th,td) { font-size: 14px; padding: 8px 4px; }
+  .sns_neko_plans tr > :first-child { width: 112px; }
+}
+@media (max-width: 640px) {
+  .sns_neko_page :is(#sns-promise-title,#sns-contact-title)::before,
+  .sns_neko_page :is(#sns-promise-title,#sns-contact-title)::after { display: none; }
+  .sns_neko_page .sales_neko_heading h2 { font-size: clamp(21px,5.8vw,26px); }
+  .sns_neko_set strong { padding-inline: 10px; column-gap: 8px; }
+  .sns_neko_set i { font-size: 32px; }
+  .sns_neko_hero_copy .sales_neko_hero_lead br:first-child { display: none; }
+  .sns_neko_hero_points small { font-size: 12px; }
+  .sns_neko_hero_points strong { font-size: 5.4vw; }
+  .sns_neko_hero_points .is_text { font-size: 4.5vw; }
+  .sns_neko_actions .sales_neko_cta { font-size: 18px; }
+  .sns_neko_page .sales_neko_faq_item summary { padding: 10px 12px; }
+  .sns_neko_page .sales_neko_contact_inner { padding: 32px 16px; }
+  .sns_neko_page .sales_neko_contact_box h2 { font-size: 22px; }
+}
+
+@media (max-width: 360px) {
+  /* 共通ロゴとSNSアイコンの重なりを避ける */
+  .dr_header .dr_logo img { max-width: 39vw; height: auto; }
+  .sns_neko_hero_copy .sales_neko_hero_lead br:last-child { display: none; }
+}

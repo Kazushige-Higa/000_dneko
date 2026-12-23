@@ -163,6 +163,7 @@ faq.php -->
 
                         <!-- ▼ SNS運用代行について ▼ -->
                         <h3 class="fs_28 fs_sp20 base_color font_kiwi tcenter">📱 SNS運用代行について</h3>
+                        <p class="tcenter"><a href="service_sns.php" style="color:#b85400;text-decoration:underline;">「SNS運用のネコの手」の内容・料金を見る</a></p>
                         <div class='space_1'></div>
                         <dl class='accordion'>
                             <dt class='open'>どのSNSに対応していますか？</dt>

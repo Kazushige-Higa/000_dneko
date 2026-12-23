@@ -427,6 +427,7 @@ window.addEventListener('load', function () {
                 <label class='checkbox_text'><input type='checkbox' name='ご相談内容(必須)[]' value='シール・印刷物制作'>シール・印刷物制作</label>
                 <label class='checkbox_text'><input type='checkbox' name='ご相談内容(必須)[]' value='ホームページ制作'<?php echo $is_website_diagnosis ? ' checked' : ''; ?>>ホームページ制作</label>
                 <label class='checkbox_text'><input type='checkbox' name='ご相談内容(必須)[]' value='更新・運用サポート'>更新・運用サポート</label>
+                <label class='checkbox_text'><input type='checkbox' name='ご相談内容(必須)[]' value='SNS運用代行'>SNS運用代行</label>
                 <label class='checkbox_text'><input type='checkbox' name='ご相談内容(必須)[]' value='まずは相談したい'>まずは相談したい</label>
                 <p class='contact-error-message' data-error-for='consultation'>ご相談内容を1つ以上選択してください。</p>
               </dd>

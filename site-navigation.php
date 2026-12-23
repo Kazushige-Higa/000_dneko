@@ -51,6 +51,7 @@ if (!function_exists('dneko_navigation_items')) {
       ['label' => 'チラシデザイン', 'href' => 'flyer-design.php'],
       ['label' => 'デジタルのネコの手', 'href' => 'service_digital.php'],
       ['label' => 'AI活用コンサルティング', 'href' => 'ai-consulting.php'],
+      ['label' => 'SNS運用のネコの手（SNS運用代行）', 'href' => 'service_sns.php'],
       ['label' => '営業のネコの手（営業代行）', 'href' => 'service_sales.php'],
     ],
   ],

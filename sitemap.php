@@ -74,6 +74,7 @@ $staticPages = [
     '/' => 'index.php',
     '/flyer-design.php' => 'flyer-design.php',
     '/service_blog.php' => 'service_blog.php',
+    '/service_sns.php' => 'service_sns.php',
     '/service_sales.php' => 'service_sales.php',
     '/ai-consulting.php' => 'ai-consulting.php',
     '/service_digital.php' => 'service_digital.php',
