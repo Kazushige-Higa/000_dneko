@@ -508,7 +508,7 @@ $marutto_tel_link = htmlspecialchars(str_replace(['-', 'ー', ' '], '', $telNo),
             </details>
             <details>
               <summary><span>Q2.</span> 契約期間の縛りはありますか？<i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
-              <p>ございません。合わないと感じたら、いつでも解約OKです。</p>
+              <p>ございません。合わないと感じたら、いつでも解約OKです。解約後のホームページと、制作時に撮影した写真のデータは、原則お渡ししていません。</p>
             </details>
             <details>
               <summary><span>Q3.</span> 印刷代は月額に含まれますか？<i class="fa-solid fa-plus" aria-hidden="true"></i></summary>
@@ -823,7 +823,7 @@ document.addEventListener('DOMContentLoaded', function () {
         "name": "契約期間の縛りはありますか？",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ございません。合わないと感じたら、いつでも解約OKです。"
+          "text": "ございません。合わないと感じたら、いつでも解約OKです。解約後のホームページと、制作時に撮影した写真のデータは、原則お渡ししていません。"
         }
       },
       {

@@ -169,9 +169,10 @@ include_once './header.php';
           <h2>料金は、先に全部お見せします</h2>
           <p class="dnk_lp_plan_name">ホームページ制作・運用プラン（いちばん人気）</p>
           <div class="dnk_lp_price_box">
-            <span class="dnk_lp_initial_cost">初期費用<br>0円（制作費無料）</span>
-            <strong><span class="dnk_lp_price_main"><span class="dnk_lp_price_label">月額</span><span class="dnk_lp_price_amount">9,800</span><span class="dnk_lp_price_yen">円</span></span><small>（税込・長期割）</small></strong>
+            <span class="dnk_lp_initial_cost">ホームページ制作費<br>0円</span>
+            <strong><span class="dnk_lp_price_main"><span class="dnk_lp_price_label">月額</span><span class="dnk_lp_price_amount">9,800</span><span class="dnk_lp_price_yen">円</span></span><small>（税別）</small></strong>
           </div>
+          <p style="margin:0 0 18px;text-align:center;font-size:14px;line-height:1.7;">※別途、初回契約手数料5,000円（税別）</p>
           <div class="dnk_lp_price_body">
             <ul class="dnk_lp_check_list dnk_lp_check_list_compact">
               <li>デザイン制作／スマホ対応</li>
@@ -329,7 +330,7 @@ include_once './header.php';
             <dt>写真や文章は用意しないといけない？</dt>
             <dd>不要です。取材・撮影・文章作成までデザネコが行います。</dd>
             <dt>途中で解約できますか？</dt>
-            <dd>契約期間の縛りはありません。いつでも解約いただけます。</dd>
+            <dd>契約期間の縛りはありません。いつでも解約いただけます。解約後のホームページと、制作時に撮影した写真のデータは、原則お渡ししていません。</dd>
           </dl>
           <dl>
             <dt>いまあるホームページのリニューアルもできる？</dt>
