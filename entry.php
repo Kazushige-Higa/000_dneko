@@ -309,6 +309,11 @@ $post = $microcms_blog_entry;
               <p>沖縄初出店に合わせて、デザネコがオープン告知のチラシとメニューを制作しました。</p>
               <a href="entry.php?type=works&amp;eid=ta6c_ctzju9q" data-ga-event="column_work_click" data-ga-location="auntie_annes">アンティアンズ様のチラシとメニューの制作実績を見る</a>
             </aside>
+            <aside class="article-next opening-next" aria-labelledby="opening-next-title">
+              <p id="opening-next-title" class="opening-next-title">お店の開店準備を<wbr>している方へ</p>
+              <p>チラシ、メニュー、ホームページ。何から始めたらいいか決まっていなくても大丈夫です。相談とお見積りは無料なので、まずは話を聞かせてください。</p>
+              <a class="opening-next-button" href="contact.php" data-ga-event="column_contact_click" data-ga-location="auntie_annes">開店準備を無料で相談する <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </aside>
           <?php elseif ($entry_type === 'blog' && $eid === 'sxll5_huouv'): ?>
             <aside class="article-next strengths-next" aria-labelledby="strengths-next-title">
               <img src="images/strengths/sketch.webp" width="490" height="414" alt="" loading="lazy">

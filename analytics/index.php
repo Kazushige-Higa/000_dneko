@@ -542,7 +542,7 @@ tr:hover td { background: #f8fafc; }
       <tbody id="sourceConvBody"></tbody>
     </table>
     </div>
-    <p class="note">※ コンバージョン = フォーム送信・LINE相談クリックの合計件数（実際の申込み導線）。CVR = CV ÷ セッション数。</p>
+    <p class="note">※ コンバージョン = 送信完了ページまで進んだフォーム送信・LINE相談クリックの合計件数（実際の申込み導線）。CVR = CV ÷ セッション数。</p>
   </div>
   <div class="panel">
     <div class="panel-head"><h2>イベント別集計（TOP15）</h2></div>
@@ -963,7 +963,7 @@ function render(d) {
   /* イベント */
   drawEvents(d.events || []);
   const linkLabels = {
-    column_work_click: 'コラム → 制作実績', service_case_click: 'サービス → 制作実績',
+    column_work_click: 'コラム → 制作実績', column_contact_click: 'コラム → 相談', service_case_click: 'サービス → 制作実績',
     work_service_click: '制作実績 → 料金・相談', web_price_click: 'ホームページ制作 → 料金',
     print_price_click: 'よくある質問 → 印刷料金', free_diagnosis_click: '無料診断の相談',
   };

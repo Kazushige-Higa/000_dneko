@@ -102,3 +102,17 @@
     h3 { text-align: center; }
   }
 }
+
+// アンティ・アンズ記事の結びに置く、開店準備中の方向けの相談案内
+.blog_article .opening-next {
+  .opening-next-title { margin: 0 0 10px; padding: 0; color: #325827; font: 700 clamp(20px, 2vw, 24px)/1.55 var(--dn_heading_font); }
+  p { margin: 0 0 16px; font-size: 16px; line-height: 1.9; }
+  a.opening-next-button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+    padding: 12px 28px; border-radius: 40px; background: #287036; color: white; text-decoration: none; line-height: 1.5;
+    &:hover, &:focus-visible { color: white; filter: brightness(.91); }
+  }
+  @media (max-width: 560px) {
+    a.opening-next-button { display: flex; padding-inline: 14px; }
+  }
+}

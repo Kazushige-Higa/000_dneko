@@ -40,6 +40,9 @@ $SC_SITE_URL     = 'https://d-neko.com/';                         // Search Cons
 // CV = 実際の申込み導線（thanks.php到達時のフォーム送信＋LINE相談クリック）。
 // ※ contact_page_view（ページ到達のみ）はCVから除外し、送信率を正しく反映する。
 $KEY_EVENTS = ['form_submit', 'line_click'];
+// form_submit は、GA4の自動計測（拡張計測）でも「閉じる」ボタン等から記録される。
+// そのため、送信完了ページで発生したものだけを本物の問い合わせとして数える。
+$FORM_COMPLETE_PATH = '/thanks.php';
 
 // 目標キーワード（順位トラッキング対象）。target_keywords.php で編集する。
 $TARGET_KEYWORDS = [];
@@ -85,7 +88,7 @@ try {
         $GA4_CACHE_DIR . '/sc_token.json',
         'https://www.googleapis.com/auth/webmasters.readonly'
     );
-    $data = ga4_build_dashboard($GA4_PROPERTY_ID, $token, $KEY_EVENTS, $EXCLUDE_PATH_PREFIXES);
+    $data = ga4_build_dashboard($GA4_PROPERTY_ID, $token, $KEY_EVENTS, $EXCLUDE_PATH_PREFIXES, $FORM_COMPLETE_PATH);
 
     // URL→タイトル対応表（Search Console 各種のページ名解決に使う）
     $title_map = $data['_title_map'] ?? [];
@@ -221,7 +224,7 @@ function ga4_get_access_token($key_file, $token_file, $scope = 'https://www.goog
 /* ==================================================================
  * GA4 Data API を呼び出してダッシュボード用データを組み立てる
  * ================================================================== */
-function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_prefixes = ['/analytics'])
+function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_prefixes = ['/analytics'], $form_complete_path = '/thanks.php')
 {
     $base = 'https://analyticsdata.googleapis.com/v1beta/properties/' . $property_id;
     $auth = ['Authorization: Bearer ' . $token, 'Content-Type: application/json'];
@@ -237,9 +240,15 @@ function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_pr
     // ダッシュボード・プロトタイプ・テスト階層のPVをレポートに混入させない。
     $exclude_analytics_pages = ga4_not_prefix_filters('pagePath', $exclude_prefixes);
     $exclude_landing_pages   = ga4_not_prefix_filters('landingPage', $exclude_prefixes);
+    // 送信完了ページ以外で記録された form_submit（GA4の自動計測）を除く条件。
+    $exclude_auto_form_submit = ['notExpression' => ['andGroup' => ['expressions' => [
+        ['filter' => ['fieldName' => 'eventName', 'stringFilter' => ['value' => 'form_submit', 'matchType' => 'EXACT']]],
+        ['notExpression' => ['filter' => ['fieldName' => 'pagePath', 'stringFilter' => ['value' => $form_complete_path, 'matchType' => 'EXACT']]]],
+    ]]]];
     // コンバージョン対象イベントの絞り込み（除外パス上のイベントは数えない）
     $key_event_filter = ['andGroup' => ['expressions' => [
         ['filter' => ['fieldName' => 'eventName', 'inListFilter' => ['values' => $key_events]]],
+        $exclude_auto_form_submit,
         $exclude_analytics_pages,
     ]]];
     // Referral の参照元ドメインを取得するための絞り込み。
@@ -253,6 +262,7 @@ function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_pr
     ]]];
     $referral_key_event_filter = ['andGroup' => ['expressions' => [
         ['filter' => ['fieldName' => 'eventName', 'inListFilter' => ['values' => $key_events]]],
+        $exclude_auto_form_submit,
         $referral_channel_expression,
         $exclude_analytics_pages,
     ]]];
@@ -384,7 +394,7 @@ function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_pr
             'dateRanges' => $cur,
             'dimensions' => [['name' => 'eventName']],
             'metrics'    => [['name' => 'eventCount']],
-            'dimensionFilter' => $exclude_analytics_pages,
+            'dimensionFilter' => ['andGroup' => ['expressions' => [$exclude_auto_form_submit, $exclude_analytics_pages]]],
             'orderBys'   => [['metric' => ['metricName' => 'eventCount'], 'desc' => true]],
             'limit' => 15,
         ],
@@ -538,7 +548,7 @@ function ga4_build_dashboard($property_id, $token, $key_events = [], $exclude_pr
             'metrics' => [['name' => 'eventCount']],
             'dimensionFilter' => ['filter' => [
                 'fieldName' => 'eventName', 'inListFilter' => ['values' => [
-                    'column_work_click', 'service_case_click', 'work_service_click',
+                    'column_work_click', 'column_contact_click', 'service_case_click', 'work_service_click',
                     'web_price_click', 'print_price_click', 'free_diagnosis_click',
                 ]],
             ]],
