@@ -53,6 +53,7 @@ if (!function_exists('dneko_navigation_items')) {
       ['label' => 'AI活用コンサルティング', 'href' => 'ai-consulting.php'],
       ['label' => 'SNS運用のネコの手（SNS運用代行）', 'href' => 'service_sns.php'],
       ['label' => '営業のネコの手（営業代行）', 'href' => 'service_sales.php'],
+      ['label' => 'Googleマップリセットサービス', 'href' => 'service_map_reset.php'],
     ],
   ],
   [
